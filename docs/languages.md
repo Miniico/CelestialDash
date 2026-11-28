@@ -1,6 +1,6 @@
 # Server languages
 
-These settings are available in builds containing the language update. The public 1.1.8 JAR uses the earlier text settings in `config.yml`.
+These settings are available in CelestialDash 1.2.1. The earlier 1.1.8 JAR uses text settings in `config.yml`.
 
 ## Switch to Spanish
 

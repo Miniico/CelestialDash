@@ -3,13 +3,13 @@
 Storm-powered movement and progression for Minecraft servers. During thunderstorms, players can obtain Celestial Tears,
 use them to perform fast aerial dashes, and craft a Celestial Amulet for emergency purification.
 
-**Version:** 1.1.8
+**Version:** 1.2.1
 
 **License:** MIT
 
 **Requirements:** CelestialDash targets Java 17 and uses Bukkit APIs shared by Spigot, Paper and Purpur for Minecraft 1.20 and newer. Use the Java version required by your server build.
 
-[Install CelestialDash or upgrade from 1.1.7](docs/install-and-upgrade.md) · [Installation test results](docs/install-validation-1.1.8.md)
+[Upgrade to 1.2.1](releases/1.2.1.md) · [1.1.8 installation guide](docs/install-and-upgrade.md) · [1.1.8 installation test results](docs/install-validation-1.1.8.md)
 
 ## Tested server compatibility
 
@@ -26,9 +26,11 @@ Both servers started with the plugins enabled. Players used both dash impulses, 
 
 With the public release, a new player received one Chronicle and kept exactly one after reconnecting. On both servers, PlaceholderAPI reported eight, seven and six Tears before and after the two dashes. The second-dash flag switched on after the first impulse and off after the second, and the cooldown returned to zero. Each vanilla client downloaded the official 1.1.8 ZIP into an empty cache and displayed both custom item models. See the inventory screenshots for [Minecraft 1.20](docs/evidence/1.1.8-inventory-1.20.png) and [Minecraft 26.3](docs/evidence/1.1.8-inventory-26.3.png).
 
+The 1.2.1 language update also passed configuration migration and localized item/book checks on isolated Paper 1.20 and 26.3 servers; see the [language verification](docs/languages.md#verification-on-2026-11-28).
+
 ## Roadmap
 
-See [the development roadmap](ROADMAP.md) for planned releases and [the 1.1.8 release notes](releases/1.1.8.md) for the changes in this build.
+See [the development roadmap](ROADMAP.md) for planned releases and [the 1.2.1 release notes](releases/1.2.1.md) for the changes in this build.
 
 The [1.1.8 validation report](docs/validation-1.1.8.md) records the real-server crafting, WorldGuard and mechanics checks on Paper 1.20 and 26.3.
 
@@ -44,7 +46,7 @@ The [1.1.8 validation report](docs/validation-1.1.8.md) records the real-server 
 - Configurable regeneration, sounds, impact particles, and particle trails.
 - Craftable Celestial Amulet that removes configurable harmful effects and extinguishes fire.
 - Per-feature permissions for dashing, receiving Tears, and using the Amulet.
-- Fully configurable player-facing messages, including command feedback.
+- Editable server language files for commands, dash feedback, item names and lore, and the Chronicle. English and Spanish are complete; the original Chronicle stories also ship in Portuguese, Italian, French and Russian.
 - Optional PlaceholderAPI integration with a short-lived, bounded Tear-count cache for scoreboards and tab lists.
 - Defensive configuration validation to keep invalid values within safe limits.
 
@@ -88,7 +90,7 @@ Sky*. It tells a short science-fiction story about the Celestial Tears and quiet
 Netherite form the Amulet and why it can purify harmful effects and fire. Its text is conservatively wrapped across as
 many pages as each translation needs, so no language is cut off in Minecraft's book interface. The book follows the
 player's game language when it is English, Spanish, Portuguese, Italian, French, or Russian; all other client languages
-receive English. This delivery is tracked in that player's persistent data, so it also reaches existing players once
+receive English. Set `chronicle.language: server` to use the configured server language for new books and their delivery notices instead. This delivery is tracked in that player's persistent data, so it also reaches existing players once
 after the update and is never repeated on later joins. If their inventory is full, the book is safely dropped at their
 location.
 
@@ -136,7 +138,7 @@ Other amulets keep their own charges.
 
 ## Configuration
 
-Gameplay settings live in `plugins/CelestialDash/config.yml`. On the development branch, set `language: es` for Spanish or `language: en` for English. Edit the corresponding file under `plugins/CelestialDash/lang/` and run `/cdash reload`. The [language guide](docs/languages.md) covers adding a translation, choosing the book language and keeping custom text when upgrading from 1.1.8.
+Gameplay settings live in `plugins/CelestialDash/config.yml`. Set `language: es` for Spanish or `language: en` for English. Edit the corresponding file under `plugins/CelestialDash/lang/` and run `/cdash reload`. The [language guide](docs/languages.md) covers adding a translation, choosing the book language and keeping custom text when upgrading from 1.1.8.
 
 Important settings include:
 
@@ -256,21 +258,22 @@ Amulets use the configured appearance. Existing Tears remain valid when `tear-cu
 appearance is not changed retroactively. In particular, setting `tear-custom-model-data: 0` prevents the custom model
 from being added to new Tears; it does not remove the model stored on existing Tears.
 
-When upgrading an existing server to the official pack, copy `resource-pack.url` and `resource-pack.sha1` together from the `config.yml` inside the new JAR. For example, these are the values for **1.1.8**:
+When upgrading an existing server to the official pack, copy `resource-pack.url` and `resource-pack.sha1` together from the `config.yml` inside the new JAR. For example, these are the values for **1.2.1**:
 
 ```yml
 tear-custom-model-data: 22001
 
 resource-pack:
   enabled: true
-  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.1.8/CelestialDash-Resource-Pack-1.1.8.zip"
+  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.2.1/CelestialDash-Resource-Pack-1.2.1.zip"
   sha1: "71614664213a919ec735258bea6c9940f5ffe245"
   required: false
-  prompt: "&bThis server uses the CelestialDash resource pack."
 
 celestial-amulet:
   custom-model-data: 22002
 ```
+
+The pack content and SHA-1 are unchanged from 1.1.8. Customize the translated prompt under `resource-pack.prompt` in the language file.
 
 `required: false` lets players decline the pack. After confirming that the direct URL works for your players, set it to
 `true` to disconnect players who decline it. The server console logs a warning when a player declines the CelestialDash
