@@ -136,7 +136,7 @@ Other amulets keep their own charges.
 
 ## Configuration
 
-All settings are in `plugins/CelestialDash/config.yml`. After editing the file, run `/celestialdash reload`.
+Gameplay settings live in `plugins/CelestialDash/config.yml`. On the development branch, set `language: es` for Spanish or `language: en` for English. Edit the corresponding file under `plugins/CelestialDash/lang/` and run `/cdash reload`. The [language guide](docs/languages.md) covers adding a translation, choosing the book language and keeping custom text when upgrading from 1.1.8.
 
 Important settings include:
 
@@ -163,12 +163,10 @@ dash-action-bar:
   enabled: true
   only-while-holding-tear: true
   update-interval-ticks: 5
-  ready: "&bCelestial Dash &7» &aReady"
-  cooldown: "&bCelestial Dash &7» &e%seconds%s"
-  second-dash: "&bSecond dash &7» &f%seconds%s"
 
 # Automatic first-join Chronicle
 chronicle:
+  language: client
   enabled: true
   notification-enabled: true
   delivery-sound-enabled: true
@@ -194,7 +192,7 @@ the remaining cooldown in whole seconds. Both countdowns round up. Dash and amul
 
 Set `dash-action-bar.only-while-holding-tear` to `false` to show the bar while a tear is anywhere in your inventory.
 Set `dash-action-bar.enabled` to `false` to turn the status bar off. The refresh interval accepts 1–20 ticks.
-Each message accepts `&` color codes and an empty string hides that state. Older configs use the defaults above.
+Edit `dash-action-bar.ready`, `cooldown` and `second-dash` in the language file. Each accepts `&` color codes and an empty string hides that state.
 
 By default, the action bar handles dash feedback and successful dashes stay out of chat.
 Set `dash-success-chat-enabled: true` to also announce both impulses in chat. Turning the action bar off
@@ -221,7 +219,7 @@ unchanged. Dash and trail particle types must not require additional particle da
 or `BLOCK_CRACK` log a warning and safely fall back to `CLOUD`. Invalid amulet effect names are ignored with a warning;
 an empty `purifiable-effects` list disables potion-effect removal but still lets the amulet extinguish fire.
 
-The `messages` section supports Minecraft `&` color codes and can be used to customize gameplay and command messages.
+The `messages` section of the language file supports Minecraft `&` color codes for gameplay and command messages.
 Existing configurations are never auto-overwritten: on startup and reload, the plugin warns if the v1.1.6 resource-pack
 or CustomModelData keys are missing.
 

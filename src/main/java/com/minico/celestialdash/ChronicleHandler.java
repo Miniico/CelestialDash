@@ -1,5 +1,6 @@
 package com.minico.celestialdash;
 
+import org.bukkit.ChatColor;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
@@ -79,13 +80,13 @@ public final class ChronicleHandler implements Listener {
      * @return {@code true} when the inventory overflow was dropped at the player's location
      */
     boolean deliverChronicle(Player player) {
-        String locale = getClientLocale(player);
-        ItemStack chronicle = CelestialChronicle.create(locale, chronicleKey);
+        LanguageService languages = languagesFor(getClientLocale(player));
+        ItemStack chronicle = CelestialChronicle.create(chronicleKey, languages);
         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(chronicle);
         for (ItemStack leftover : leftovers.values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), leftover);
         }
-        notifyDelivery(player, locale);
+        notifyDelivery(player, languages);
         return !leftovers.isEmpty();
     }
 
@@ -127,14 +128,21 @@ public final class ChronicleHandler implements Listener {
         lastSelfReissue.entrySet().removeIf(entry -> nowMs - entry.getValue() >= cooldownMs);
     }
 
-    private void notifyDelivery(Player player, String locale) {
+    private void notifyDelivery(Player player, LanguageService languages) {
         PluginSettings.ChronicleSettings settings = plugin.getSettings().chronicle();
         if (settings.notificationEnabled()) {
-            player.sendMessage("§b" + CelestialChronicle.deliveryMessage(locale));
+            player.sendMessage("§b" + ChatColor.translateAlternateColorCodes('&',
+                    languages.text("chronicle.delivery-message")));
         }
         if (settings.deliverySoundEnabled()) {
             player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.8f, 1.0f);
         }
+    }
+
+    private LanguageService languagesFor(String clientLocale) {
+        LanguageService languages = plugin.getLanguages();
+        return "server".equalsIgnoreCase(plugin.getConfig().getString("chronicle.language", "client"))
+                ? languages : languages.forLocale(clientLocale);
     }
 
     @SuppressWarnings("deprecation") // getLocale supports the oldest target server APIs.

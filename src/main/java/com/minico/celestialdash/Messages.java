@@ -35,6 +35,7 @@ public class Messages {
     private String usageHeaderMessage;
     private String usageHelpTemplate;
     private String usageExampleTemplate;
+    private String usageTargetPlaceholder;
     private Map<String, String> usageDescriptions;
     private String usageChronicleTemplate;
     private String usageReloadTemplate;
@@ -54,204 +55,94 @@ public class Messages {
     }
 
     public void reload() {
-        cooldownTemplate = color(plugin.getConfig().getString(
-                "messages.cooldown",
-                "&7Celestial Dash ready in &b%seconds%s&7."
-        ));
+        plugin.getLanguages().reload();
+        reloadFromLanguages();
+    }
 
-        noAdminPermissionMessage = color(plugin.getConfig().getString(
-                "messages.no-admin-permission",
-                "&cYou don't have permission to use this command."
-        ));
+    void reloadFromLanguages() {
+        cooldownTemplate = color(plugin.getLanguages().text("messages.cooldown"));
 
-        noUsePermissionMessage = color(plugin.getConfig().getString(
-                "messages.no-use-permission",
-                "&cYou don't have permission to use Celestial Dash."
-        ));
+        noAdminPermissionMessage = color(plugin.getLanguages().text("messages.no-admin-permission"));
 
-        dashWorldDisabledMessage = color(plugin.getConfig().getString(
-                "messages.dash-world-disabled",
-                "&cCelestial Dash is disabled in this world."
-        ));
+        noUsePermissionMessage = color(plugin.getLanguages().text("messages.no-use-permission"));
 
-        noAmuletPermissionMessage = color(plugin.getConfig().getString(
-                "messages.no-amulet-permission",
-                "&cYou don't have permission to use the Celestial Amulet."
-        ));
+        dashWorldDisabledMessage = color(plugin.getLanguages().text("messages.dash-world-disabled"));
 
-        noTearsMessage = color(plugin.getConfig().getString(
-                "messages.no-tears",
-                "&cYou need at least one &bCelestial Tear &cto use Celestial Dash."
-        ));
+        noAmuletPermissionMessage = color(plugin.getLanguages().text("messages.no-amulet-permission"));
 
-        dashUsedMessage = color(plugin.getConfig().getString(
-                "messages.dash-used",
-                "&bThe celestial wind pushes you forward!"
-        ));
+        noTearsMessage = color(plugin.getLanguages().text("messages.no-tears"));
 
-        secondDashMessage = color(plugin.getConfig().getString(
-                "messages.second-dash",
-                "&bYou unleash a second celestial dash!"
-        ));
+        dashUsedMessage = color(plugin.getLanguages().text("messages.dash-used"));
 
-        tearDropMessage = color(plugin.getConfig().getString(
-                "messages.tear-drop",
-                "&bA celestial tear materializes from the storm..."
-        ));
+        secondDashMessage = color(plugin.getLanguages().text("messages.second-dash"));
 
-        configReloadedMessage = color(plugin.getConfig().getString(
-                "messages.config-reloaded",
-                "&aCelestialDash configuration reloaded."
-        ));
+        tearDropMessage = color(plugin.getLanguages().text("messages.tear-drop"));
 
-        playerNotFoundTemplate = color(plugin.getConfig().getString(
-                "messages.player-not-found",
-                "&cPlayer not found: %player%"
-        ));
+        configReloadedMessage = color(plugin.getLanguages().text("messages.config-reloaded"));
 
-        invalidAmountMessage = color(plugin.getConfig().getString(
-                "messages.invalid-amount",
-                "&cInvalid amount. Must be a number between 1 and %max%."
-        ));
+        playerNotFoundTemplate = color(plugin.getLanguages().text("messages.player-not-found"));
 
-        giveSuccessTemplate = color(plugin.getConfig().getString(
-                "messages.give-success",
-                "&bGave %amount% Celestial Tears to %player%"
-        ));
+        invalidAmountMessage = color(plugin.getLanguages().text("messages.invalid-amount"));
 
-        giveOverflowTemplate = color(plugin.getConfig().getString(
-                "messages.give-overflow",
-                "&eThe inventory was full; the remaining Tears were dropped at %player%'s location."
-        ));
+        giveSuccessTemplate = color(plugin.getLanguages().text("messages.give-success"));
 
-        chronicleGivenTemplate = color(plugin.getConfig().getString(
-                "messages.chronicle-given",
-                "&bGave The Falling Sky to %player%."
-        ));
+        giveOverflowTemplate = color(plugin.getLanguages().text("messages.give-overflow"));
 
-        chronicleOverflowTemplate = color(plugin.getConfig().getString(
-                "messages.chronicle-overflow",
-                "&eThe inventory was full; the Chronicle was dropped at %player%'s location."
-        ));
+        chronicleGivenTemplate = color(plugin.getLanguages().text("messages.chronicle-given"));
 
-        noChroniclePermissionMessage = color(plugin.getConfig().getString(
-                "messages.no-chronicle-permission",
-                "&cYou don't have permission to recover The Falling Sky."
-        ));
+        chronicleOverflowTemplate = color(plugin.getLanguages().text("messages.chronicle-overflow"));
 
-        chroniclePlayerOnlyMessage = color(plugin.getConfig().getString(
-                "messages.chronicle-player-only",
-                "&cOnly players can recover The Falling Sky."
-        ));
+        noChroniclePermissionMessage = color(plugin.getLanguages().text("messages.no-chronicle-permission"));
 
-        chronicleReissueCooldownTemplate = color(plugin.getConfig().getString(
-                "messages.chronicle-reissue-cooldown",
-                "&7You can recover another Chronicle in &b%seconds%s&7."
-        ));
+        chroniclePlayerOnlyMessage = color(plugin.getLanguages().text("messages.chronicle-player-only"));
 
-        resourcePackSentTemplate = color(plugin.getConfig().getString(
-                "messages.resource-pack-sent",
-                "&aThe resource-pack request was sent to %player%."
-        ));
+        chronicleReissueCooldownTemplate = color(plugin.getLanguages().text("messages.chronicle-reissue-cooldown"));
 
-        resourcePackDisabledMessage = color(plugin.getConfig().getString(
-                "messages.resource-pack-disabled",
-                "&cResource-pack delivery is disabled in the configuration."
-        ));
+        resourcePackSentTemplate = color(plugin.getLanguages().text("messages.resource-pack-sent"));
 
-        resourcePackInvalidConfigurationMessage = color(plugin.getConfig().getString(
-                "messages.resource-pack-invalid-configuration",
-                "&cThe resource-pack configuration is invalid. Check the server log."
-        ));
+        resourcePackDisabledMessage = color(plugin.getLanguages().text("messages.resource-pack-disabled"));
 
-        resourcePackSendFailedMessage = color(plugin.getConfig().getString(
-                "messages.resource-pack-send-failed",
-                "&cThe resource-pack request could not be sent. Check the server log."
-        ));
+        resourcePackInvalidConfigurationMessage = color(plugin.getLanguages().text("messages.resource-pack-invalid-configuration"));
 
-        usageHeaderMessage = color(plugin.getConfig().getString(
-                "messages.usage-header",
-                "&eUsage:"
-        ));
+        resourcePackSendFailedMessage = color(plugin.getLanguages().text("messages.resource-pack-send-failed"));
 
-        // Runtime defaults keep help available on installations with older config files.
-        usageHelpTemplate = color(plugin.getConfig().getString(
-                "messages.usage-help",
-                "&7 /%label% help &8- &fShow commands you can use"
-        ));
+        usageHeaderMessage = color(plugin.getLanguages().text("messages.usage-header"));
 
-        usageExampleTemplate = color(plugin.getConfig().getString(
-                "messages.usage-example",
-                "&8   Example: &f/%label% %command%"
-        ));
+        usageHelpTemplate = color(plugin.getLanguages().text("messages.usage-help"));
+
+        usageExampleTemplate = color(plugin.getLanguages().text("messages.usage-example"));
+        usageTargetPlaceholder = plugin.getLanguages().text("messages.usage-target-placeholder");
 
         usageDescriptions = Map.of(
-                "chronicle", usageDescription("chronicle", "Recover your Chronicle"),
-                "reload", usageDescription("reload", "Reload the plugin configuration"),
-                "give", usageDescription("give", "Give Celestial Tears to a player"),
-                "chronicle-give", usageDescription("chronicle-give", "Give a Chronicle copy to a player"),
-                "pack-send", usageDescription("pack-send", "Send the configured resource pack to a player")
+                "chronicle", usageDescription("chronicle"),
+                "reload", usageDescription("reload"),
+                "give", usageDescription("give"),
+                "chronicle-give", usageDescription("chronicle-give"),
+                "pack-send", usageDescription("pack-send")
         );
 
-        usageChronicleTemplate = color(plugin.getConfig().getString(
-                "messages.usage-chronicle",
-                "&7 /%label% chronicle"
-        ));
+        usageChronicleTemplate = color(plugin.getLanguages().text("messages.usage-chronicle"));
 
-        usageReloadTemplate = color(plugin.getConfig().getString(
-                "messages.usage-reload",
-                "&7 /%label% reload"
-        ));
+        usageReloadTemplate = color(plugin.getLanguages().text("messages.usage-reload"));
 
-        usageGiveTemplate = color(plugin.getConfig().getString(
-                "messages.usage-give",
-                "&7 /%label% give <player> <amount>"
-        ));
+        usageGiveTemplate = color(plugin.getLanguages().text("messages.usage-give"));
 
-        usageChronicleGiveTemplate = color(plugin.getConfig().getString(
-                "messages.usage-chronicle-give",
-                "&7 /%label% chronicle give <player>"
-        ));
+        usageChronicleGiveTemplate = color(plugin.getLanguages().text("messages.usage-chronicle-give"));
 
-        usagePackSendTemplate = color(plugin.getConfig().getString(
-                "messages.usage-pack-send",
-                "&7 /%label% pack send <player>"
-        ));
+        usagePackSendTemplate = color(plugin.getLanguages().text("messages.usage-pack-send"));
 
-        amuletDisabledMessage = color(plugin.getConfig().getString(
-                "messages.amulet-disabled",
-                "&cThe Celestial Amulet is disabled."
-        ));
+        amuletDisabledMessage = color(plugin.getLanguages().text("messages.amulet-disabled"));
 
-        amuletNoEffectsMessage = color(plugin.getConfig().getString(
-                "messages.amulet-no-effects",
-                "&7The amulet finds nothing to purify."
-        ));
+        amuletNoEffectsMessage = color(plugin.getLanguages().text("messages.amulet-no-effects"));
 
-        amuletCooldownTemplate = color(plugin.getConfig().getString(
-                "messages.amulet-cooldown",
-                "&7Celestial Amulet ready in &b%seconds%s&7."
-        ));
+        amuletCooldownTemplate = color(plugin.getLanguages().text("messages.amulet-cooldown"));
 
-        amuletUsedTemplate = color(plugin.getConfig().getString(
-                "messages.amulet-used",
-                "&bCelestial energy purifies you."
-        ));
+        amuletUsedTemplate = color(plugin.getLanguages().text("messages.amulet-used"));
 
-        amuletDepletedMessage = color(plugin.getConfig().getString(
-                "messages.amulet-depleted",
-                "&7The Celestial Amulet has lost its light."
-        ));
+        amuletDepletedMessage = color(plugin.getLanguages().text("messages.amulet-depleted"));
 
-        // Runtime fallbacks also give existing server configurations charge feedback.
-        amuletUsedActionBarTemplate = color(plugin.getConfig().getString(
-                "messages.amulet-used-action-bar",
-                "&bPurified! &7Celestial Amulet: &f%uses%/%max-uses% &7charges"
-        ));
-        amuletDepletedActionBarTemplate = color(plugin.getConfig().getString(
-                "messages.amulet-depleted-action-bar",
-                "&cCelestial Amulet depleted! &f%uses%/%max-uses% &7charges"
-        ));
+        amuletUsedActionBarTemplate = color(plugin.getLanguages().text("messages.amulet-used-action-bar"));
+        amuletDepletedActionBarTemplate = color(plugin.getLanguages().text("messages.amulet-depleted-action-bar"));
     }
 
     public String formatCooldown(long seconds) {
@@ -356,13 +247,16 @@ public class Messages {
         return usageExampleTemplate.replace("%label%", label).replace("%command%", command);
     }
 
+    public String getUsageTargetPlaceholder() {
+        return usageTargetPlaceholder;
+    }
+
     public String describeUsage(String command, String usage) {
         return usage + usageDescriptions.getOrDefault(command, "");
     }
 
-    private String usageDescription(String command, String fallback) {
-        return color(plugin.getConfig().getString("messages.usage-" + command + "-description",
-                " &8- &f" + fallback));
+    private String usageDescription(String command) {
+        return color(plugin.getLanguages().text("messages.usage-" + command + "-description"));
     }
 
     public String formatUsageChronicle(String label) {

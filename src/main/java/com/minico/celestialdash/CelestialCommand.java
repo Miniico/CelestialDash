@@ -73,7 +73,7 @@ public class CelestialCommand implements CommandExecutor {
             plugin.loadSettings();
             TearUtils.initialize(plugin, plugin.getSettings().tearCustomModelData());
             plugin.refreshAmuletRecipe();
-            messages.reload();
+            messages.reloadFromLanguages();
             sender.sendMessage(messages.getConfigReloadedMessage());
             return true;
         }
@@ -161,7 +161,7 @@ public class CelestialCommand implements CommandExecutor {
         String target = sender instanceof Player player ? player.getName()
                 : Bukkit.getOnlinePlayers().stream().map(Player::getName)
                 .min(String.CASE_INSENSITIVE_ORDER.thenComparing(Comparator.naturalOrder()))
-                .orElse("<player>");
+                .orElse(messages.getUsageTargetPlaceholder());
         sender.sendMessage(messages.describeUsage("give", messages.formatUsageGive(label)));
         sender.sendMessage(messages.formatUsageExample(label, "give " + target + " 1"));
         sender.sendMessage(messages.describeUsage("chronicle-give", messages.formatUsageChronicleGive(label)));

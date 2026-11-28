@@ -14,6 +14,7 @@ public class CelestialDash extends JavaPlugin {
     private PluginSettings settings = PluginSettings.defaults();
 
     private Messages messages;
+    private LanguageService languages;
     private DashHandler dashHandler;
     private DashActionBarHandler actionBarHandler;
     private DropHandler dropHandler;
@@ -30,7 +31,7 @@ public class CelestialDash extends JavaPlugin {
         initializeAmulet();
 
         messages = new Messages(this);
-        messages.reload();
+        messages.reloadFromLanguages();
 
         dashHandler = new DashHandler(this, messages);
         actionBarHandler = new DashActionBarHandler(this, dashHandler);
@@ -91,7 +92,11 @@ public class CelestialDash extends JavaPlugin {
     }
 
     public void loadSettings() {
-        settings = PluginSettings.load(getConfig(), getLogger(), settings);
+        if (languages == null) {
+            languages = new LanguageService(this);
+        }
+        languages.reload(getConfig());
+        settings = PluginSettings.load(languages.settingsConfiguration(getConfig()), getLogger(), settings);
         if (actionBarHandler != null) {
             actionBarHandler.reload();
         }
@@ -128,6 +133,10 @@ public class CelestialDash extends JavaPlugin {
 
     public Messages getMessages() {
         return messages;
+    }
+
+    public LanguageService getLanguages() {
+        return languages;
     }
 
     public DashHandler getDashHandler() {

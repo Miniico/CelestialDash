@@ -1,0 +1,93 @@
+messages:
+  usage-target-placeholder: "<jugador>"
+  cooldown: "&7Salto celestial listo en &b%seconds%s&7."
+  no-admin-permission: "&cNo tienes permiso para usar este comando."
+  no-use-permission: "&cNo tienes permiso para usar el salto celestial."
+  dash-world-disabled: "&cEl salto celestial está desactivado en este mundo."
+  no-amulet-permission: "&cNo tienes permiso para usar el amuleto celestial."
+  no-tears: "&cNecesitas al menos una &blágrima celestial &cpara usar el salto celestial."
+  dash-used: "&b¡El viento celestial te impulsa hacia delante!"
+  second-dash: "&b¡Desatas un segundo salto celestial!"
+  tear-drop: "&bUna lágrima celestial se materializa en la tormenta..."
+  config-reloaded: "&aConfiguración de CelestialDash recargada."
+  player-not-found: "&cJugador no encontrado: %player%"
+  invalid-amount: "&cCantidad inválida. Debe ser un número entre 1 y %max%."
+  give-success: "&bHas entregado %amount% lágrimas celestiales a %player%."
+  give-overflow: "&eEl inventario estaba lleno; las lágrimas restantes se dejaron junto a %player%."
+  chronicle-given: "&bHas entregado El cielo que cae a %player%."
+  chronicle-overflow: "&eEl inventario estaba lleno; la crónica se dejó junto a %player%."
+  no-chronicle-permission: "&cNo tienes permiso para recuperar El cielo que cae."
+  chronicle-player-only: "&cSolo los jugadores pueden recuperar El cielo que cae."
+  chronicle-reissue-cooldown: "&7Podrás recuperar otra crónica en &b%seconds%s&7."
+  resource-pack-sent: "&aSe ha enviado la solicitud del paquete de recursos a %player%."
+  resource-pack-disabled: "&cLa entrega del paquete de recursos está desactivada en la configuración."
+  resource-pack-invalid-configuration: "&cLa configuración del paquete de recursos es inválida. Consulta el registro del servidor."
+  resource-pack-send-failed: "&cNo se pudo enviar la solicitud del paquete de recursos. Consulta el registro del servidor."
+  usage-header: "&eUso:"
+  usage-help: "&7 /%label% help &8- &fMuestra los comandos que puedes usar"
+  usage-example: "&8   Ejemplo: &f/%label% %command%"
+  usage-chronicle: "&7 /%label% chronicle"
+  usage-reload: "&7 /%label% reload"
+  usage-give: "&7 /%label% give <jugador> <cantidad>"
+  usage-chronicle-give: "&7 /%label% chronicle give <jugador>"
+  usage-pack-send: "&7 /%label% pack send <jugador>"
+  usage-chronicle-description: " &8- &fRecupera tu crónica"
+  usage-reload-description: " &8- &fRecarga la configuración del plugin"
+  usage-give-description: " &8- &fEntrega lágrimas celestiales a un jugador"
+  usage-chronicle-give-description: " &8- &fEntrega una copia de la crónica a un jugador"
+  usage-pack-send-description: " &8- &fEnvía el paquete de recursos configurado a un jugador"
+  amulet-disabled: "&cEl amuleto celestial está desactivado."
+  amulet-no-effects: "&7El amuleto no encuentra nada que purificar."
+  amulet-cooldown: "&7Amuleto celestial listo en &b%seconds%s&7."
+  amulet-used: "&bLa energía celestial te purifica."
+  amulet-depleted: "&7El amuleto celestial ha perdido su luz."
+  amulet-used-action-bar: "&b¡Purificado! &7Amuleto celestial: &f%uses%/%max-uses% &7cargas"
+  amulet-depleted-action-bar: "&c¡Amuleto celestial agotado! &f%uses%/%max-uses% &7cargas"
+
+dash-action-bar:
+  ready: "&bSalto celestial &7» &aListo"
+  cooldown: "&bSalto celestial &7» &e%seconds%s"
+  second-dash: "&bSegundo salto &7» &f%seconds%s"
+
+resource-pack:
+  prompt: "&bEste servidor usa el paquete de recursos de CelestialDash."
+
+items:
+  tear:
+    name: "&bLágrima Celestial"
+    lore:
+      - "&7Forjada por los vientos de la tormenta"
+      - "&7Una fuente de movilidad celestial"
+  amulet:
+    name: "&bAmuleto Celestial"
+    lore:
+      - "&7Purifica los efectos dañinos"
+      - "&7y extingue el fuego."
+      - "&3Usos: &b%uses%/%max-uses%"
+
+chronicle:
+  title: "El cielo que cae"
+  author: "Dr. Elian Voss"
+  delivery-message: "Has recibido El cielo que cae."
+  pages:
+    - |
+      Cuando el viejo observatorio oyó quebrarse el cielo,
+      creímos que las estrellas morían.
+
+      Pero fragmentos cruzaron el vacío y cayeron más allá
+      de nuestros muros: fríos, brillantes, llorando luz plateada.
+      Los mineros los llamaron Lágrimas Celestiales.
+
+      No eran piedra. Guardaban el calor, el miedo
+      y el último aliento de soles lejanos.
+    - |
+      Coloqué cuatro Lágrimas alrededor de un núcleo de Netherite,
+      el único metal bastante obstinado para contener su canto.
+
+      Al amanecer, un Amuleto descansaba sobre la mesa.
+
+      Llevado junto al corazón, atrae veneno, debilidad
+      y males más extraños hacia su luz menguante.
+      Hasta el fuego olvida cómo arder ante él.
+
+      Si caen más estrellas, guarda una cerca.
