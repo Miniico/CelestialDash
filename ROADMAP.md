@@ -82,7 +82,6 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 
 ## Beta con jugadores — Antes de 1.3.0
 
-- [ ] Evaluar si se consiguen suficientes lágrimas para usar el dash con frecuencia.
 - [ ] Evaluar si el coste y las cargas del amuleto compensan su utilidad.
 - [ ] Comprobar si se descubre y ejecuta el segundo dash con facilidad.
 - [ ] Evaluar regeneración e inmunidad de caída en supervivencia y PvP.
