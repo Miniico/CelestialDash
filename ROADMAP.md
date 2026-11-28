@@ -86,20 +86,26 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 - [x] Dar por suficiente el aviso del segundo dash. Tras el primer impulso, la barra muestra «Segundo salto» y el tiempo que queda para repetirlo (4 segundos por defecto). La ejecución del combo ya se verificó en Paper 1.20 y 26.3. Se cierra por criterio de diseño, sin una prueba adicional con jugadores nuevos.
 - [x] Mantener el equilibrio inicial del dash en supervivencia y PvP por criterio de diseño. Cada impulso concede Regeneración I durante 5 segundos. El segundo protege de una sola caída durante los 2 segundos siguientes. Si los duelos muestran que escapar y curarse repetidamente resulta demasiado fácil, probar la regeneración solo en el primer impulso.
 - [x] Medir el impacto de las partículas con seis jugadores haciendo dash a la vez. En Paper 1.20 la media pasó de 0,533 a 0,597 ms por tick. En Paper 26.3 pasó de 0,726 a 0,711 ms. Ninguno de los 3.840 ticks medidos superó los 50 ms. Se mantienen los valores por defecto. [Método, tráfico por cliente y resultados por ronda](docs/particle-performance-2026-11-28.md).
-- [ ] Registrar resultados y decidir el alcance de la siguiente etapa.
+- [x] Registrar los resultados y elegir el alcance de la 1.3.0. Se mantiene el equilibrio inicial del amuleto y del dash por decisión de diseño. La medición con seis clientes respalda conservar las partículas por defecto en los dos servidores probados. Sigue abierta la validación con jugadores de cuánto les interesa una nueva meta de progresión.
 
 ## 1.3.0 — Progresión celestial
 
 **Objetivo:** dar objetivos a medio plazo dentro del ciclo tormenta → lágrimas → dash/amuleto.
 
-- [ ] Elegir una ampliación según los resultados de la beta: desafíos, desbloqueos o variantes.
+- [x] Elegir un desafío personal de dominio del segundo dash. El combo ya tiene una señal de disponibilidad y su ejecución está probada. Una recompensa narrativa da a los jugadores un motivo para gastar lágrimas en dominarlo, mientras el amuleto sigue siendo una razón para guardarlas.
 - [ ] Diseñar y probar un prototipo de la ampliación elegida.
 - [ ] Ajustar costes y recompensas sin dejar obsoletas las mecánicas originales.
 - [ ] Validar la progresión con jugadores antes de publicarla.
 
 **Criterio de salida:** la nueva progresión aporta decisiones y mantiene útiles las mecánicas originales.
 
-El contenido concreto de esta etapa queda abierto hasta disponer del feedback de la beta.
+### Primer prototipo
+
+El objetivo inicial será **completar tres dobles dashes para desbloquear un epílogo de la Crónica**. Son seis lágrimas si se encadenan los tres combos al primer intento. El umbral de tres sirve para la prueba y podrá ajustarse según la experiencia en supervivencia.
+
+- El jugador podrá descubrir la meta y consultar su progreso en la ayuda de `/cdash`. Cada segundo impulso ejecutado suma un punto. Un intento bloqueado o una ventana de combo agotada conserva el contador anterior.
+- Al llegar a tres, el jugador recibirá un aviso una sola vez. Podrá leer el epílogo en las nuevas copias que recupere con `/cdash chronicle`, en el idioma configurado para su libro. Los ejemplares que ya tenga conservarán sus páginas.
+- Para dar por probado el prototipo, un jugador deberá poder salir con dos combos, volver tras un reinicio, completar el tercero y recuperar el libro con el epílogo. Se comprobará también que otro jugador mantiene su propio progreso y que un cuarto combo no repite el aviso. Después se evaluará con jugadores si merece la pena perseguir esa recompensa.
 
 
 
