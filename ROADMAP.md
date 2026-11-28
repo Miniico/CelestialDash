@@ -85,7 +85,7 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 - [x] Decidir el equilibrio inicial del amuleto. Se mantienen las cuatro lágrimas, el lingote de netherita, las tres cargas y los 60 segundos entre usos. Una carga puede quitar varios efectos dañinos y apagar el fuego en una sola activación. El coste sitúa el amuleto como reserva para expediciones peligrosas. Es una decisión de diseño, pendiente de contrastar con jugadores en supervivencia.
 - [x] Dar por suficiente el aviso del segundo dash. Tras el primer impulso, la barra muestra «Segundo salto» y el tiempo que queda para repetirlo (4 segundos por defecto). La ejecución del combo ya se verificó en Paper 1.20 y 26.3. Se cierra por criterio de diseño, sin una prueba adicional con jugadores nuevos.
 - [x] Mantener el equilibrio inicial del dash en supervivencia y PvP por criterio de diseño. Cada impulso concede Regeneración I durante 5 segundos. El segundo protege de una sola caída durante los 2 segundos siguientes. Si los duelos muestran que escapar y curarse repetidamente resulta demasiado fácil, probar la regeneración solo en el primer impulso.
-- [ ] Medir el impacto de las partículas con varios jugadores.
+- [x] Medir el impacto de las partículas con seis jugadores haciendo dash a la vez. En Paper 1.20 la media pasó de 0,533 a 0,597 ms por tick. En Paper 26.3 pasó de 0,726 a 0,711 ms. Ninguno de los 3.840 ticks medidos superó los 50 ms. Se mantienen los valores por defecto. [Método, tráfico por cliente y resultados por ronda](docs/particle-performance-2026-11-28.md).
 - [ ] Registrar resultados y decidir el alcance de la siguiente etapa.
 
 ## 1.3.0 — Progresión celestial
