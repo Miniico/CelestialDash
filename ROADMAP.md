@@ -73,10 +73,10 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 
 **Objetivo:** adaptar el plugin a distintos servidores sin recompilar.
 
-- [ ] Extraer mensajes, nombres y descripciones de objetos y textos de la crónica a archivos de idioma.
-- [ ] Definir un idioma predeterminado y una alternativa en inglés para textos ausentes.
-- [ ] Mantener una migración segura de configuración que conserve los ajustes del administrador.
-- [ ] Documentar cómo añadir y mantener traducciones.
+- [x] Extraer mensajes, nombres y descripciones de objetos y textos de la crónica a archivos de idioma. Inglés y español cubren todo el plugin. La Crónica conserva también sus traducciones al portugués, italiano, francés y ruso.
+- [x] Definir el inglés como idioma predeterminado y como alternativa para las claves ausentes. Se puede cambiar el idioma del servidor y elegir si la Crónica sigue al cliente o al servidor.
+- [x] Conservar los ajustes y textos personalizados de la configuración 1.1.8. Verificado con un jugador conectado en Paper 1.20 y 26.3.
+- [x] Documentar cómo añadir, recargar y mantener traducciones. La [guía de idiomas y registro de pruebas](docs/languages.md) incluye el procedimiento de actualización.
 
 **Criterio de salida:** añadir una traducción no requiere recompilar y actualizar conserva los ajustes existentes.
 

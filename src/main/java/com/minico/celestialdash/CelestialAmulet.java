@@ -27,6 +27,7 @@ public final class CelestialAmulet {
     private static NamespacedKey recipeKey;
     private static int maxUses = 3;
     private static int customModelData = 0;
+    private static LanguageService languages;
     private static final Pattern LEGACY_USES = Pattern.compile("^Uses:\\s*(\\d+)\\s*/\\s*(\\d+)$");
 
     private CelestialAmulet() {
@@ -40,6 +41,8 @@ public final class CelestialAmulet {
         recipeKey = new NamespacedKey(plugin, "celestial_amulet_recipe");
         maxUses = Math.max(1, configuredMaxUses);
         customModelData = configuredCustomModelData;
+        languages = plugin instanceof CelestialDash celestialDash
+                ? celestialDash.getLanguages() : LanguageService.bundled("en");
     }
 
     @SuppressWarnings("deprecation") // Keeps item metadata compatible with the supported server range.
@@ -50,7 +53,7 @@ public final class CelestialAmulet {
             return item;
         }
 
-        meta.setDisplayName(ChatColor.AQUA + "Celestial Amulet");
+        meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', languages.text("items.amulet.name")));
         updateLore(meta, maxUses, maxUses);
         meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
 
@@ -158,10 +161,9 @@ public final class CelestialAmulet {
 
     @SuppressWarnings("deprecation") // Keeps item metadata compatible with the supported server range.
     private static void updateLore(ItemMeta meta, int remainingUses, int capacity) {
-        meta.setLore(List.of(
-                ChatColor.GRAY + "Purifies harmful effects",
-                ChatColor.GRAY + "and extinguishes fire.",
-                ChatColor.DARK_AQUA + "Uses: " + ChatColor.AQUA + remainingUses + "/" + capacity
-        ));
+        meta.setLore(languages.strings("items.amulet.lore").stream()
+                .map(line -> line.replace("%uses%", Integer.toString(remainingUses))
+                        .replace("%max-uses%", Integer.toString(capacity)))
+                .map(line -> ChatColor.translateAlternateColorCodes('&', line)).toList());
     }
 }

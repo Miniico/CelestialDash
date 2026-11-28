@@ -122,6 +122,13 @@
                     <include>config.yml</include>
                 </includes>
             </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <includes>
+                    <include>lang/*.yml</include>
+                </includes>
+            </resource>
         </resources>
 
         <plugins>

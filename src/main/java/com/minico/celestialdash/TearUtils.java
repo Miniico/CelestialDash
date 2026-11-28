@@ -11,8 +11,6 @@ import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.List;
-
 /**
  * Utility methods for working with Celestial Tears.
  * Responsibilities:
@@ -33,6 +31,7 @@ public final class TearUtils {
      */
     private static int customModelData = 0;
     private static NamespacedKey celestialTearKey;
+    private static LanguageService languages;
 
     /**
      * Initializes the item marker and visual CustomModelData used for new Celestial Tears.
@@ -43,6 +42,8 @@ public final class TearUtils {
     public static void initialize(JavaPlugin plugin, int data) {
         celestialTearKey = new NamespacedKey(plugin, "celestial_tear");
         customModelData = data;
+        languages = plugin instanceof CelestialDash celestialDash
+                ? celestialDash.getLanguages() : LanguageService.bundled("en");
     }
 
     /**
@@ -65,11 +66,9 @@ public final class TearUtils {
         }
 
         // Display name and lore for identification and resource pack hints.
-        meta.setDisplayName(ChatColor.AQUA + "Celestial Tear");
-        meta.setLore(List.of(
-                ChatColor.GRAY + "Forged by storm winds",
-                ChatColor.GRAY + "A source of celestial mobility"
-        ));
+        meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', languages.text("items.tear.name")));
+        meta.setLore(languages.strings("items.tear.lore").stream()
+                .map(line -> ChatColor.translateAlternateColorCodes('&', line)).toList());
 
         // Optional CustomModelData for resource-pack integration.
         if (customModelData > 0) {
