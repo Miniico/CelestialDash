@@ -83,7 +83,7 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 ## Beta con jugadores — Antes de 1.3.0
 
 - [x] Decidir el equilibrio inicial del amuleto. Se mantienen las cuatro lágrimas, el lingote de netherita, las tres cargas y los 60 segundos entre usos. Una carga puede quitar varios efectos dañinos y apagar el fuego en una sola activación. El coste sitúa el amuleto como reserva para expediciones peligrosas. Es una decisión de diseño, pendiente de contrastar con jugadores en supervivencia.
-- [ ] Comprobar si se descubre y ejecuta el segundo dash con facilidad.
+- [x] Dar por suficiente el aviso del segundo dash. Tras el primer impulso, la barra muestra «Segundo salto» y el tiempo que queda para repetirlo (4 segundos por defecto). La ejecución del combo ya se verificó en Paper 1.20 y 26.3. Se cierra por criterio de diseño, sin una prueba adicional con jugadores nuevos.
 - [ ] Evaluar regeneración e inmunidad de caída en supervivencia y PvP.
 - [ ] Medir el impacto de las partículas con varios jugadores.
 - [ ] Registrar resultados y decidir el alcance de la siguiente etapa.
