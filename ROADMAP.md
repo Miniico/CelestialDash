@@ -82,7 +82,7 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 
 ## Beta con jugadores — Antes de 1.3.0
 
-- [ ] Evaluar si el coste y las cargas del amuleto compensan su utilidad.
+- [x] Decidir el equilibrio inicial del amuleto. Se mantienen las cuatro lágrimas, el lingote de netherita, las tres cargas y los 60 segundos entre usos. Una carga puede quitar varios efectos dañinos y apagar el fuego en una sola activación. El coste sitúa el amuleto como reserva para expediciones peligrosas. Es una decisión de diseño, pendiente de contrastar con jugadores en supervivencia.
 - [ ] Comprobar si se descubre y ejecuta el segundo dash con facilidad.
 - [ ] Evaluar regeneración e inmunidad de caída en supervivencia y PvP.
 - [ ] Medir el impacto de las partículas con varios jugadores.
