@@ -14,3 +14,15 @@ El 29 de noviembre de 2026 se probó el mismo JAR de CelestialDash `1.3.0-SNAPSH
 Maven `verify` pasó 201 pruebas sin fallos ni omisiones, incluidas la paginación del epílogo en los seis idiomas y la lectura de catálogos existentes. El arnés registró 15 comprobaciones correctas por versión. En Paper 26.3 los dos jugadores se conectaron por turnos tras corregir la gestión de movimiento del cliente de prueba. Todos los servidores de la prueba se cerraron.
 
 SHA-256 del JAR probado: `adca126c86a40a5ef1769098ac5d89417bfe882916b0c77480fb50756f097b50`. El prototipo reutiliza el pack publicado en 1.2.1. La decisión de equilibrio queda pendiente de una partida de supervivencia con jugadores.
+
+## Coste de la decisión en supervivencia
+
+Con la configuración predeterminada hay un intento por segundo durante una tormenta eléctrica, con un 3 % de probabilidad de generar una lágrima. Tras cada acierto, el siguiente intento llega 60 segundos después. A 20 ticks por segundo, empezando sin espera previa, el tiempo medio hasta que aparezcan `n` lágrimas es `n / 0,03 + 59 × (n − 1)` segundos. La estimación supone una tormenta continua y que el jugador recoge todas las lágrimas. Conseguir netherita o esperar otra tormenta añade tiempo.
+
+| Elección | Materiales | Tiempo medio de tormenta para generar las lágrimas |
+| --- | --- | --- |
+| Fabricar el amuleto | 4 lágrimas y 1 lingote de netherita | 5 min 10 s |
+| Desbloquear el epílogo | 6 lágrimas si se completan los tres combos al primer intento | 8 min 15 s |
+| Conseguir ambos | 10 lágrimas y 1 lingote de netherita | 14 min 24 s |
+
+Para la prueba con una persona se prepara la tormenta y se mantienen los valores predeterminados del plugin. La pregunta al terminar es qué hizo con las lágrimas y si repetiría esa decisión al mismo coste. Guardarlas para el amuleto también aporta información.
