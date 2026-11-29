@@ -46,7 +46,3 @@ Después de abrir el libro, el cliente continuó recogiendo lágrimas en la mism
 En un primer mundo, el cliente recogió una lágrima antes de morir por el ataque de un zombi. La segunda partida comenzó desde cero en otro mundo llano, con tormenta preparada y aparición de criaturas desactivada. El servidor desconectó al cliente de protocolo durante su recorrido. Tras reconectar recuperó sus tres lágrimas y siguió recogiendo las demás. Los intervalos de generación fueron de al menos 60 segundos, incluida la pausa.
 
 Desde la entrada en ese segundo mundo pasaron **8 min 44 s** hasta reunir las seis lágrimas. Los tres combos dejaron saldos de cuatro, dos y cero, y el contador llegó a 3/3. El cliente recibió la confirmación de apertura del libro en español con nueve páginas y conservó su copia original de seis.
-
-## Recepción de jugadores humanos
-
-Permanece pendiente conocer si las personas quieren perseguir el epílogo o reservar lágrimas para el amuleto, y si repetirían su decisión al mismo coste. La partida delegada puede comprobar el ciclo de obtención y gasto y apoyar una decisión inicial de diseño; no mide diversión, interés narrativo ni preferencias humanas. Estas preguntas se recogerán por separado tras publicar la versión.

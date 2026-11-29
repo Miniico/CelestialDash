@@ -22,7 +22,7 @@ Una corrección de documentación, una imagen promocional o una nueva ronda de p
 
 ## Cómo seguir este roadmap
 
-- Revisar las tareas abiertas de la etapa activa. Tras 1.3.0 recogeremos qué hacen los jugadores con sus lágrimas y por qué.
+- Revisar las tareas abiertas de la etapa activa.
 - Marcar una tarea como completada únicamente cuando su implementación y validación estén terminadas.
 - Registrar las decisiones de diseño y enlazar los commits, PR o resultados de pruebas que las justifican.
 - Distinguir la suite automática, los clientes de protocolo en servidores reales y la recepción de jugadores humanos.
@@ -102,7 +102,7 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 - [x] Dar por suficiente el aviso del segundo dash. Tras el primer impulso, la barra muestra «Segundo salto» y el tiempo que queda para repetirlo (4 segundos por defecto). La ejecución del combo ya se verificó en Paper 1.20 y 26.3. Se cierra por criterio de diseño, sin una prueba adicional con jugadores nuevos.
 - [x] Mantener el equilibrio inicial del dash en supervivencia y PvP por criterio de diseño. Cada impulso concede Regeneración I durante 5 segundos. El segundo protege de una sola caída durante los 2 segundos siguientes. Si los duelos muestran que escapar y curarse repetidamente resulta demasiado fácil, probar la regeneración solo en el primer impulso.
 - [x] Medir el impacto de las partículas con seis jugadores haciendo dash a la vez. En Paper 1.20 la media pasó de 0,533 a 0,597 ms por tick. En Paper 26.3 pasó de 0,726 a 0,711 ms. Ninguno de los 3.840 ticks medidos superó los 50 ms. Se mantienen los valores por defecto. [Método, tráfico por cliente y resultados por ronda](docs/particle-performance-2026-11-28.md).
-- [x] Registrar los resultados y elegir el alcance de la 1.3.0. Se mantiene el equilibrio inicial del amuleto y del dash por decisión de diseño. La medición con seis clientes respalda conservar las partículas por defecto en los dos servidores probados. Sigue abierta la validación con jugadores de cuánto les interesa una nueva meta de progresión.
+- [x] Registrar los resultados y elegir el alcance de la 1.3.0. Se mantiene el equilibrio inicial del amuleto y del dash por decisión de diseño. La medición con seis clientes respalda conservar las partículas por defecto en los dos servidores probados.
 
 ## Progresión celestial en 1.3.0
 
@@ -122,12 +122,6 @@ Completar tres dobles dashes desbloquea el epílogo de la Crónica. Cada combo c
 - La ayuda de `/cdash` muestra la meta y el progreso personal. Cada segundo impulso ejecutado suma un punto. Un intento bloqueado o una ventana de combo agotada conserva el contador anterior.
 - Al llegar a tres, el jugador recibe un aviso una sola vez. Las nuevas copias de `/cdash chronicle` incluyen el epílogo en el idioma del libro. Los ejemplares anteriores conservan sus páginas.
 - La decisión de equilibrio y el coste medido durante la tormenta se detallan en el [informe de supervivencia](docs/chronicle-epilogue-prototype.md#partida-delegada-en-supervivencia).
-
-### Recepción humana pendiente
-
-- [ ] Recoger tras la publicación si los jugadores quieren perseguir el epílogo, prefieren reservar lágrimas para el amuleto y repetirían su decisión al mismo coste. Las acciones de clientes controlados por agentes no responden a estas preguntas.
-
-
 
 ## Seguimiento manual — 2026-10-29
 
