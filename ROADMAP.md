@@ -93,7 +93,7 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 **Objetivo:** dar objetivos a medio plazo dentro del ciclo tormenta → lágrimas → dash/amuleto.
 
 - [x] Elegir un desafío personal de dominio del segundo dash. El combo ya tiene una señal de disponibilidad y su ejecución está probada. Una recompensa narrativa da a los jugadores un motivo para gastar lágrimas en dominarlo, mientras el amuleto sigue siendo una razón para guardarlas.
-- [ ] Diseñar y probar un prototipo de la ampliación elegida.
+- [x] Diseñar y probar el reto de los tres dobles dashes. El prototipo `1.3.0-SNAPSHOT` superó 201 pruebas automáticas y 15 comprobaciones en cada servidor. [Pruebas en Paper 1.20 y 26.3](docs/chronicle-epilogue-prototype.md).
 - [ ] Ajustar costes y recompensas sin dejar obsoletas las mecánicas originales.
 - [ ] Validar la progresión con jugadores antes de publicarla.
 
@@ -101,11 +101,11 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 
 ### Primer prototipo
 
-El objetivo inicial será **completar tres dobles dashes para desbloquear un epílogo de la Crónica**. Son seis lágrimas si se encadenan los tres combos al primer intento. El umbral de tres sirve para la prueba y podrá ajustarse según la experiencia en supervivencia.
+El prototipo propone **completar tres dobles dashes para desbloquear un epílogo de la Crónica**. Son seis lágrimas si se encadenan los tres combos al primer intento. El umbral de tres sirve para la prueba y podrá ajustarse según la experiencia en supervivencia.
 
-- El jugador podrá descubrir la meta y consultar su progreso en la ayuda de `/cdash`. Cada segundo impulso ejecutado suma un punto. Un intento bloqueado o una ventana de combo agotada conserva el contador anterior.
-- Al llegar a tres, el jugador recibirá un aviso una sola vez. Podrá leer el epílogo en las nuevas copias que recupere con `/cdash chronicle`, en el idioma configurado para su libro. Los ejemplares que ya tenga conservarán sus páginas.
-- Para dar por probado el prototipo, un jugador deberá poder salir con dos combos, volver tras un reinicio, completar el tercero y recuperar el libro con el epílogo. Se comprobará también que otro jugador mantiene su propio progreso y que un cuarto combo no repite el aviso. Después se evaluará con jugadores si merece la pena perseguir esa recompensa.
+- La ayuda de `/cdash` muestra la meta y el progreso personal. Cada segundo impulso ejecutado suma un punto. Un intento bloqueado o una ventana de combo agotada conserva el contador anterior.
+- Al llegar a tres, el jugador recibe un aviso una sola vez. Las nuevas copias de `/cdash chronicle` incluyen el epílogo en el idioma del libro. Los ejemplares anteriores conservan sus páginas.
+- La siguiente prueba es jugar en supervivencia, conseguir las lágrimas de las tormentas y observar si el jugador decide gastarlas en los combos o guardarlas para el amuleto. Esa experiencia servirá para decidir si mantener el coste y la recompensa antes de publicar.
 
 
 

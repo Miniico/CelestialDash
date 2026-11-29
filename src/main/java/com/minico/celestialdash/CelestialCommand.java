@@ -150,8 +150,13 @@ public class CelestialCommand implements CommandExecutor {
     private void sendHelp(CommandSender sender, String label) {
         sender.sendMessage(messages.getUsageHeaderMessage());
         sender.sendMessage(messages.formatUsageHelp(label));
-        if (sender instanceof Player && sender.hasPermission("celestialdash.chronicle")) {
+        if (sender instanceof Player player && player.hasPermission("celestialdash.chronicle")) {
             sender.sendMessage(messages.describeUsage("chronicle", messages.formatUsageChronicle(label)));
+            int progress = ChronicleChallenge.progress(player);
+            if (progress == ChronicleChallenge.REQUIRED_SECOND_DASHES
+                    || (plugin.isDoubleDashEnabled() && player.hasPermission("celestialdash.use"))) {
+                sender.sendMessage(messages.formatChronicleProgress(label, progress));
+            }
         }
         if (!sender.hasPermission("celestialdash.admin")) {
             return;

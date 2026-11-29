@@ -163,4 +163,68 @@ class LanguageServiceTest {
         assertFalse(settings.contains("celestial-amulet.purifiable-effects"));
         assertFalse(settings.isSet("dash-strength"));
     }
+
+    @Test
+    void upgradesOldSpanishCataloguesInMemoryWithoutChangingExistingFallbackOrFiles() throws Exception {
+        String oldCatalogue = "chronicle:\n  title: 'Mi crónica'\n  pages: ['Mi historia']\n";
+        Files.writeString(directory.resolve("es.yml"), oldCatalogue, StandardCharsets.UTF_8);
+        config.set("language", "es");
+        LanguageService languages = service();
+        languages.reload();
+
+        assertEquals("Mi crónica", languages.text("chronicle.title"));
+        assertEquals(List.of("Mi historia"), languages.strings("chronicle.pages"));
+        assertEquals(LanguageService.bundled("es").strings("chronicle.epilogue-pages"),
+                languages.strings("chronicle.epilogue-pages"));
+        assertEquals(languages.strings("chronicle.epilogue-pages"),
+                languages.forLocale("es_mx").strings("chronicle.epilogue-pages"));
+        for (String key : List.of("challenge.progress", "challenge.completed", "challenge.unlocked")) {
+            assertEquals(LanguageService.bundled("es").text(key), languages.text(key));
+        }
+        // Existing partial-catalogue fallback stays English rather than becoming bundled Spanish.
+        assertEquals(LanguageService.bundled("en").text("messages.cooldown"), languages.text("messages.cooldown"));
+        assertEquals(oldCatalogue, Files.readString(directory.resolve("es.yml")));
+    }
+
+    @Test
+    void customChallengeTextsAndEmptyEpiloguesRemainAuthoritativeWhileUnknownLanguagesUseEnglish() throws Exception {
+        String custom = "chronicle:\n  title: 'Local chronicle'\n";
+        Files.writeString(directory.resolve("custom.yml"), custom, StandardCharsets.UTF_8);
+        config.set("language", "custom");
+        LanguageService languages = service();
+        languages.reload();
+        assertEquals(LanguageService.bundled("en").strings("chronicle.epilogue-pages"),
+                languages.strings("chronicle.epilogue-pages"));
+        assertEquals(LanguageService.bundled("en").text("challenge.progress"), languages.text("challenge.progress"));
+        assertEquals(custom, Files.readString(directory.resolve("custom.yml")));
+
+        String customized = "chronicle:\n  epilogue-pages: ['A local ending']\nchallenge:\n"
+                + "  progress: 'Local %progress%/%required%'\n  unlocked: ''\n";
+        Files.writeString(directory.resolve("es.yml"), customized, StandardCharsets.UTF_8);
+        config.set("language", "es");
+        languages.reload();
+        assertEquals(List.of("A local ending"), languages.strings("chronicle.epilogue-pages"));
+        assertEquals("Local %progress%/%required%", languages.text("challenge.progress"));
+        assertEquals("", languages.text("challenge.unlocked"));
+        assertEquals(customized, Files.readString(directory.resolve("es.yml")));
+
+        Files.writeString(directory.resolve("es.yml"), "chronicle:\n  epilogue-pages: []\n", StandardCharsets.UTF_8);
+        languages.reload();
+        assertEquals(List.of(), languages.strings("chronicle.epilogue-pages"));
+    }
+
+    @Test
+    void regionalCatalogueInheritsCustomBaseChallengeTextsBeforeBundledFallback() throws Exception {
+        Files.writeString(directory.resolve("es.yml"),
+                "chronicle:\n  epilogue-pages: ['Base ending']\nchallenge:\n  progress: 'Base progress'\n");
+        String regional = "chronicle:\n  title: 'Regional title'\n";
+        Files.writeString(directory.resolve("es_mx.yml"), regional);
+        LanguageService languages = service();
+        languages.reload();
+
+        assertEquals("Regional title", languages.forLocale("es-MX").text("chronicle.title"));
+        assertEquals(List.of("Base ending"), languages.forLocale("es-MX").strings("chronicle.epilogue-pages"));
+        assertEquals("Base progress", languages.forLocale("es-MX").text("challenge.progress"));
+        assertEquals(regional, Files.readString(directory.resolve("es_mx.yml")));
+    }
 }

@@ -81,7 +81,7 @@ public final class ChronicleHandler implements Listener {
      */
     boolean deliverChronicle(Player player) {
         LanguageService languages = languagesFor(getClientLocale(player));
-        ItemStack chronicle = CelestialChronicle.create(chronicleKey, languages);
+        ItemStack chronicle = CelestialChronicle.create(chronicleKey, languages, ChronicleChallenge.unlocked(player));
         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(chronicle);
         for (ItemStack leftover : leftovers.values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), leftover);

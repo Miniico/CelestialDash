@@ -116,6 +116,16 @@ On Minecraft 1.20.5 and newer, the book uses the native enchantment glint overri
 carrying any actual enchantment. Earlier 1.20 servers receive the same non-editable book without a fake enchantment or
 visual glint.
 
+#### Chronicle epilogue (1.3.0 prototype)
+
+Complete three double dashes to unlock the ending of *The Falling Sky*. Each successful second impulse counts once.
+Three successful combos cost six Tears. Check your personal progress with `/cdash` or `/cdash help`. It survives
+disconnects and server restarts. An expired combo or a blocked click leaves your progress where it was.
+
+After the third combo, use `/cdash chronicle` to get a copy with the epilogue in the book's usual language.
+Books you already own keep their original pages. A newly issued copy reflects the recipient's progress.
+Administrators can edit the ending under `chronicle.epilogue-pages` in the language files.
+
 ### Celestial Amulet
 
 Craft the amulet with four Celestial Tears and one Netherite Ingot:

@@ -1,3 +1,8 @@
+challenge:
+  progress: "&7Complete double dashes to unlock the Chronicle epilogue: &b%progress%/%goal%"
+  completed: "&aDouble dashes: %progress%/%goal%. &7Read the epilogue in a new copy with &f/%label% chronicle&7."
+  unlocked: "&bChronicle epilogue unlocked! &7Your next copy of The Falling Sky will include the final pages."
+
 messages:
   usage-target-placeholder: "<player>"
   cooldown: "&7Celestial Dash ready in &b%seconds%s&7."
@@ -91,3 +96,14 @@ chronicle:
       Even flame forgets how to burn before it.
 
       If more stars fall, keep one close.
+  epilogue-pages:
+    - |
+      Epilogue
+
+      Tonight, the observatory is silent. Yet after each
+      leap, I hear the Tears answer beneath my coat.
+
+      Perhaps the stars did not leave us their last breath,
+      but a road. I have closed my instruments and opened
+      the door. Whoever carries this book: let your next
+      step write what my charts could never hold.

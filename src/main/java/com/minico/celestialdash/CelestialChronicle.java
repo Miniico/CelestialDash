@@ -33,6 +33,11 @@ final class CelestialChronicle {
 
     @SuppressWarnings("deprecation") // Uses String pages for the oldest supported API.
     static ItemStack create(NamespacedKey chronicleKey, LanguageService languages) {
+        return create(chronicleKey, languages, false);
+    }
+
+    @SuppressWarnings("deprecation") // Uses String pages for the oldest supported API.
+    static ItemStack create(NamespacedKey chronicleKey, LanguageService languages, boolean includeEpilogue) {
         ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
         ItemMeta itemMeta = book.getItemMeta();
         if (!(itemMeta instanceof BookMeta meta)) {
@@ -43,7 +48,13 @@ final class CelestialChronicle {
         // Bukkit titles are limited to 32 characters on supported versions.
         meta.setTitle(title.length() > 32 ? title.substring(0, 32) : title);
         meta.setAuthor(languages.text("chronicle.author"));
-        meta.setPages(paginate(String.join("\n\n", languages.strings("chronicle.pages"))));
+        List<String> pages = new ArrayList<>(paginate(String.join("\n\n", languages.strings("chronicle.pages"))));
+        if (includeEpilogue) {
+            // Paginate separately so the original story always retains its exact page boundaries.
+            pages.addAll(paginate(String.join("\n\n",
+                    languages.strings("chronicle.epilogue-pages"))));
+        }
+        meta.setPages(pages);
         meta.getPersistentDataContainer().set(chronicleKey, PersistentDataType.BYTE, (byte) 1);
         applyVisualGlint(meta);
         book.setItemMeta(meta);

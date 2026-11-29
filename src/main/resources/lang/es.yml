@@ -1,3 +1,8 @@
+challenge:
+  progress: "&7Completa saltos dobles para desbloquear el epílogo de la Crónica: &b%progress%/%goal%"
+  completed: "&aSaltos dobles: %progress%/%goal%. &7Lee el epílogo en una copia nueva con &f/%label% chronicle&7."
+  unlocked: "&b¡Has desbloqueado el epílogo de la Crónica! &7Tu próxima copia de El cielo que cae incluirá las páginas finales."
+
 messages:
   usage-target-placeholder: "<jugador>"
   cooldown: "&7Salto celestial listo en &b%seconds%s&7."
@@ -91,3 +96,14 @@ chronicle:
       Hasta el fuego olvida cómo arder ante él.
 
       Si caen más estrellas, guarda una cerca.
+  epilogue-pages:
+    - |
+      Epílogo
+
+      Esta noche, el observatorio calla. Pero tras cada
+      salto, oigo responder a las Lágrimas bajo mi abrigo.
+
+      Tal vez las estrellas no nos dejaron su último aliento,
+      sino un camino. He cerrado mis instrumentos y abierto
+      la puerta. Quien lleve este libro: que su próximo
+      paso escriba lo que mis mapas nunca pudieron guardar.

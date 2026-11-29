@@ -94,7 +94,16 @@ public final class LanguageService {
                     continue;
                 }
                 try {
-                    loaded.put(code, leafValues(read(file)));
+                    // Seed only new challenge text for upgrades from pre-challenge catalogues.
+                    // Disk entries (including empty lists) remain authoritative; never rewrite them.
+                    Map<String, Object> texts = new LinkedHashMap<>();
+                    leafValues(resource(code)).forEach((key, value) -> {
+                        if (key.startsWith("challenge.") || key.equals("chronicle.epilogue-pages")) {
+                            texts.put(key, value);
+                        }
+                    });
+                    texts.putAll(leafValues(read(file)));
+                    loaded.put(code, Map.copyOf(texts));
                 } catch (IOException | InvalidConfigurationException exception) {
                     logger.warning("Cannot load language '" + code + "': " + exception.getMessage());
                 }

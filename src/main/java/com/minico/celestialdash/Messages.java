@@ -323,6 +323,15 @@ public class Messages {
         player.sendMessage(tearDropMessage);
     }
 
+    String formatChronicleProgress(String label, int progress) {
+        int goal = ChronicleChallenge.REQUIRED_SECOND_DASHES;
+        String key = progress >= goal ? "challenge.completed" : "challenge.progress";
+        return color(plugin.getLanguages().text(key))
+                .replace("%progress%", Integer.toString(progress))
+                .replace("%goal%", Integer.toString(goal))
+                .replace("%label%", label);
+    }
+
     @SuppressWarnings("deprecation") // Retains legacy color-code support across the target server range.
     private String color(String input) {
         return ChatColor.translateAlternateColorCodes('&', input);

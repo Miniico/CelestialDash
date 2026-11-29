@@ -66,7 +66,7 @@ placeholder-tear-cache-max-entries: 256
 # Players receive the pack when they join; reload this configuration before new players join.
 resource-pack:
   enabled: false
-  url: "https://github.com/Miniico/CelestialDash/releases/download/v${project.version}/CelestialDash-Resource-Pack-${project.version}.zip"
+  url: "https://github.com/Miniico/CelestialDash/releases/download/v${pack.download.version}/CelestialDash-Resource-Pack-${pack.download.version}.zip"
   sha1: "${resource.pack.sha1}"
   required: false
 

@@ -85,6 +85,27 @@ class CelestialCommandHelpTest {
     }
 
     @Test
+    void challengeHelpTracksEachPlayerAndPointsToTheUnlockedBookUsingTheInvokedAlias() {
+        PlayerMock reader = player("Stargazer", false, true);
+        PlayerMock newcomer = player("Newcomer", false, true);
+        reader.addAttachment(plugin, "celestialdash.use", true);
+        newcomer.addAttachment(plugin, "celestialdash.use", true);
+        assertTrue(run(reader, "cdash").stream().anyMatch(line -> line.contains("0/3")));
+        ChronicleChallenge.recordSuccessfulSecondDash(plugin, reader);
+        ChronicleChallenge.recordSuccessfulSecondDash(plugin, reader);
+        assertTrue(run(reader, "cdash help").stream().anyMatch(line -> line.contains("2/3")));
+        assertTrue(run(newcomer, "cdash").stream().anyMatch(line -> line.contains("0/3")));
+
+        ChronicleChallenge.recordSuccessfulSecondDash(plugin, reader);
+        plugin.getConfig().set("double-dash.enabled", false);
+        plugin.loadSettings();
+        assertTrue(run(reader, "celestial help").stream()
+                .anyMatch(line -> line.contains("3/3") && line.contains("/celestial chronicle")));
+        assertTrue(run(newcomer, "cdash").stream().noneMatch(line -> line.contains("0/3")));
+        assertTrue(run(server.getConsoleSender(), "cdash").stream().noneMatch(line -> line.contains("/3")));
+    }
+
+    @Test
     void adminSeesEveryCommandAndAdminPermissionDoesNotGrantSelfChronicle() {
         PlayerMock admin = player("AdminReader", true, true);
         Set<String> expected = Set.of(

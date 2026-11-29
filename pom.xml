@@ -12,7 +12,7 @@
     <artifactId>CelestialDash</artifactId>
 
     <!-- Current release version -->
-    <version>1.2.1</version>
+    <version>1.3.0-SNAPSHOT</version>
     <name>CelestialDash</name>
     <description>A storm-based dash system powered by Celestial Tears</description>
 
@@ -20,6 +20,8 @@
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <pack.python>python3</pack.python>
+        <!-- This prototype uses the identical pack from the published 1.2.1 release. -->
+        <pack.download.version>1.2.1</pack.download.version>
     </properties>
 
     <dependencyManagement>
