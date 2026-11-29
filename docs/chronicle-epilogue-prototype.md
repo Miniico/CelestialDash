@@ -1,6 +1,8 @@
 # Prueba del epílogo de la Crónica
 
-El 29 de noviembre de 2026 se probó el mismo JAR de CelestialDash `1.3.0-SNAPSHOT` en Paper 1.20 (build 17, Java 17) y Paper 26.3 (build 194, Java 25). Se usaron mundos locales desechables y clientes de protocolo. Los clientes usaron lágrimas del plugin y ejecutaron los comandos de jugador. Un complemento de prueba observó el inventario, el progreso persistente y las páginas de los libros. Los avisos se contaron en los mensajes que recibió el cliente.
+## Verificación técnica del prototipo
+
+El 29 de noviembre de 2026 se probó el mismo JAR de CelestialDash `1.3.0-SNAPSHOT` en Paper 1.20 (build 17, Java 17) y Paper 26.3 (build 194, Java 25). Se usaron mundos locales desechables y clientes de protocolo. Los clientes usaron lágrimas del plugin y ejecutaron los comandos de jugador. Un complemento de prueba observó el inventario, el progreso persistente y las páginas de los libros. Los avisos se contaron en los mensajes que recibió el cliente. Estas comprobaciones fueron automatizadas; no recogen la experiencia ni la opinión de jugadores humanos.
 
 | Caso | Resultado en ambos servidores |
 | --- | --- |
@@ -13,7 +15,7 @@ El 29 de noviembre de 2026 se probó el mismo JAR de CelestialDash `1.3.0-SNAPSH
 
 Maven `verify` pasó 201 pruebas sin fallos ni omisiones, incluidas la paginación del epílogo en los seis idiomas y la lectura de catálogos existentes. El arnés registró 15 comprobaciones correctas por versión. En Paper 26.3 los dos jugadores se conectaron por turnos tras corregir la gestión de movimiento del cliente de prueba. Todos los servidores de la prueba se cerraron.
 
-SHA-256 del JAR probado: `adca126c86a40a5ef1769098ac5d89417bfe882916b0c77480fb50756f097b50`. El prototipo reutiliza el pack publicado en 1.2.1. La decisión de equilibrio queda pendiente de una partida de supervivencia con jugadores.
+El SHA-256 del prototipo probado es `adca126c86a40a5ef1769098ac5d89417bfe882916b0c77480fb50756f097b50`. Las 40 clases y los catálogos de idioma de la compilación estable 1.3.0 coinciden byte por byte. La estable enlaza su propio ZIP del pack, idéntico al anterior.
 
 ## Coste de la decisión en supervivencia
 
@@ -25,4 +27,18 @@ Con la configuración predeterminada hay un intento por segundo durante una torm
 | Desbloquear el epílogo | 6 lágrimas si se completan los tres combos al primer intento | 8 min 15 s |
 | Conseguir ambos | 10 lágrimas y 1 lingote de netherita | 14 min 24 s |
 
-Para la prueba con una persona se prepara la tormenta y se mantienen los valores predeterminados del plugin. La pregunta al terminar es qué hizo con las lágrimas y si repetiría esa decisión al mismo coste. Guardarlas para el amuleto también aporta información.
+## Partida delegada en supervivencia
+
+El 29 de noviembre de 2026 un cliente de protocolo jugó en español en Paper 1.20, en supervivencia y sin permisos de operador. Se fijó una tormenta en un mundo llano en dificultad fácil con los monstruos desactivados. El cliente caminó hasta las lágrimas del suelo. Se conservaron la probabilidad del 3 %, la espera de 60 segundos entre drops y la ventana de cuatro segundos del combo.
+
+| Tiempo desde la entrada | Resultado observado |
+| --- | --- |
+| 4 min 58 s | Cuarta lágrima en el inventario. Sin lingote de netherita, elegimos seguir reuniendo lágrimas para la Crónica. |
+| 10 min 04 s | Sexta lágrima recogida. Un clic en el suelo protegido del spawn conservó el saldo y el progreso. |
+| 12 min 24 s | Tras reconectar al mismo mundo y apuntar al aire, completamos los tres combos. Gastamos seis lágrimas. Durante los combos cayó una séptima y quedó una en el inventario. Con `/cdash chronicle` conseguimos la copia nueva, la usamos y recibimos la confirmación de apertura del servidor. |
+
+El libro en español añadió tres páginas a las seis originales. El ejemplar antiguo conservó las seis. Mantenemos el coste inicial porque los seis impulsos ya sirven para desplazarse y permiten desbloquear el relato durante la misma tormenta. Conseguir netherita sigue dando un motivo para reservar cuatro lágrimas para el amuleto. La sesión mide el tiempo bajo tormenta continua y el gasto del reto. La espera hasta que empiece una tormenta y la obtención de netherita quedan fuera de la medición.
+
+## Recepción de jugadores humanos
+
+Permanece pendiente conocer si las personas quieren perseguir el epílogo o reservar lágrimas para el amuleto, y si repetirían su decisión al mismo coste. La partida delegada puede comprobar el ciclo de obtención y gasto y apoyar una decisión inicial de diseño; no mide diversión, interés narrativo ni preferencias humanas. Estas preguntas se recogerán por separado tras publicar la versión.

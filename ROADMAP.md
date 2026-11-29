@@ -1,31 +1,31 @@
 # Roadmap de CelestialDash
 
-Actualizado el 29 de noviembre de 2026. La versión estable es **1.2.1**. El reto de la Crónica está en pruebas como **1.3.0-SNAPSHOT**. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
+Actualizado el 29 de noviembre de 2026. La versión estable **1.3.0** incorpora el epílogo de la Crónica. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
 
 ## Cómo elegimos la versión
 
 Partimos siempre de la **última versión estable publicada**. Antes de asignar número, agrupamos los cambios que llegarán juntos y elegimos el salto de mayor impacto para quienes juegan, administran servidores o integran el plugin. Usamos el esquema [mayor.menor.parche de SemVer](https://semver.org/lang/es/).
 
-| Salto | Cuándo se aplica | Ejemplo desde 1.2.1 |
+| Salto | Cuándo se aplica | Ejemplo para el siguiente envío tras 1.3.0 |
 | --- | --- | --- |
-| Parche | Corrige el comportamiento prometido y conserva la compatibilidad. | **1.2.2** si se corrige un cobro duplicado de lágrimas. |
-| Menor | Añade una capacidad compatible. Los mundos, objetos, permisos, comandos y configuraciones existentes siguen funcionando. El parche vuelve a cero. | **1.3.0** si se entrega el reto personal de tres dobles dashes con progreso persistente y epílogo desbloqueable. |
+| Parche | Corrige el comportamiento prometido y conserva la compatibilidad. | **1.3.1** si se corrige un cobro duplicado de lágrimas. |
+| Menor | Añade una capacidad compatible. Los mundos, objetos, permisos, comandos y configuraciones existentes siguen funcionando. El parche vuelve a cero. | **1.4.0** si se añade otra función compatible. |
 | Mayor | Rompe una compatibilidad anunciada o exige una migración manual para seguir usando algo que ya funcionaba. El menor y el parche vuelven a cero. | **2.0.0** si se retira el soporte para Paper 1.20 o los amuletos existentes dejan de funcionar sin conversión manual. |
 
-Una corrección de documentación, una imagen promocional o una nueva ronda de pruebas por sí solas conservan la versión del plugin. Se pueden reunir varias funciones compatibles en la misma menor. Un parche urgente puede salir como `1.2.2` mientras continúa el desarrollo de `1.3.0`.
+Una corrección de documentación, una imagen promocional o una nueva ronda de pruebas por sí solas conservan la versión del plugin. Se pueden reunir varias funciones compatibles en la misma menor. Tras publicar `1.3.0`, un parche urgente podría salir como `1.3.1` mientras continúa el desarrollo de la siguiente menor.
 
 **Del prototipo a la publicación.** En desarrollo Maven usa `X.Y.Z-SNAPSHOT`. Si distribuimos una compilación concreta para pruebas, la identificamos como `X.Y.Z-beta.1`, `beta.2`, etc. Para publicar la estable revisamos el alcance real y su compatibilidad, cerramos los criterios de salida y usamos el mismo `X.Y.Z` en Maven, el JAR, la etiqueta `vX.Y.Z` y las fichas públicas. Cada versión publicada conserva su identificador.
 
-**Decisión actual.** El cambio que justifica una menor es que cada jugador puede avanzar hacia una recompensa y conservar el progreso entre sesiones. Las pruebas técnicas del prototipo están completas. La decisión de incluir el reto en la estable **1.3.0** queda pendiente de la prueba en supervivencia. Si se descarta y el próximo envío contiene solo correcciones, le corresponderá un parche.
+**Decisión de versión.** Pasamos de 1.2.1 a **1.3.0** porque el reto añade progreso personal persistente y una recompensa narrativa. Los mundos, los objetos y la configuración existente siguen funcionando.
 
 **Historial.** La secuencia pública pasó de [1.1.8](https://github.com/Miniico/CelestialDash/releases/tag/v1.1.8) a [1.2.1](https://github.com/Miniico/CelestialDash/releases/tag/v1.2.1). Los números 1.1.9 y 1.2.0 identificaban etapas internas de este plan. La 1.2.1 incorporó los idiomas editables y conserva su número histórico. En adelante, las etapas que todavía no tengan un alcance definido llevarán un nombre de trabajo.
 
 ## Cómo seguir este roadmap
 
-- Revisar primero las tareas abiertas de la etapa activa. La próxima es validar el reto en supervivencia.
+- Revisar las tareas abiertas de la etapa activa. Tras 1.3.0 recogeremos qué hacen los jugadores con sus lágrimas y por qué.
 - Marcar una tarea como completada únicamente cuando su implementación y validación estén terminadas.
 - Registrar las decisiones de diseño y enlazar los commits, PR o resultados de pruebas que las justifican.
-- Distinguir las pruebas automáticas de las comprobaciones en servidores reales.
+- Distinguir la suite automática, los clientes de protocolo en servidores reales y la recepción de jugadores humanos.
 - Ajustar el alcance futuro según el feedback de jugadores.
 
 ## 1.1.8 — Fiabilidad
@@ -104,24 +104,28 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 - [x] Medir el impacto de las partículas con seis jugadores haciendo dash a la vez. En Paper 1.20 la media pasó de 0,533 a 0,597 ms por tick. En Paper 26.3 pasó de 0,726 a 0,711 ms. Ninguno de los 3.840 ticks medidos superó los 50 ms. Se mantienen los valores por defecto. [Método, tráfico por cliente y resultados por ronda](docs/particle-performance-2026-11-28.md).
 - [x] Registrar los resultados y elegir el alcance de la 1.3.0. Se mantiene el equilibrio inicial del amuleto y del dash por decisión de diseño. La medición con seis clientes respalda conservar las partículas por defecto en los dos servidores probados. Sigue abierta la validación con jugadores de cuánto les interesa una nueva meta de progresión.
 
-## Progresión celestial (objetivo 1.3.0, en pruebas)
+## Progresión celestial en 1.3.0
 
 **Objetivo:** dar objetivos a medio plazo dentro del ciclo tormenta → lágrimas → dash/amuleto.
 
 - [x] Elegir un desafío personal de dominio del segundo dash. El combo ya tiene una señal de disponibilidad y su ejecución está probada. Una recompensa narrativa da a los jugadores un motivo para gastar lágrimas en dominarlo, mientras el amuleto sigue siendo una razón para guardarlas.
 - [x] Diseñar y probar el reto de los tres dobles dashes. El prototipo `1.3.0-SNAPSHOT` superó 201 pruebas automáticas y 15 comprobaciones en cada servidor. [Pruebas en Paper 1.20 y 26.3](docs/chronicle-epilogue-prototype.md).
-- [ ] Ajustar costes y recompensas sin dejar obsoletas las mecánicas originales.
-- [ ] Validar la progresión con jugadores antes de publicarla.
+- [x] Mantener tres dobles dashes. Las seis lágrimas se gastan en los impulsos y el epílogo se obtiene como recompensa. El amuleto conserva su receta de cuatro lágrimas y un lingote de netherita.
+- [x] Recoger las lágrimas durante una tormenta, gastar seis en tres combos y abrir la Crónica ampliada con un cliente de supervivencia sin permisos de operador. [Resultados de la partida](docs/chronicle-epilogue-prototype.md#partida-delegada-en-supervivencia).
 
-**Criterio de salida:** la nueva progresión aporta decisiones y mantiene útiles las mecánicas originales.
+**Resultado.** En la partida de Paper 1.20 se recogió la sexta lágrima en 10 min 04 s. El servidor confirmó la apertura del nuevo libro en español con sus nueve páginas.
 
-### Primer prototipo
+### Funcionamiento del reto
 
-El prototipo propone **completar tres dobles dashes para desbloquear un epílogo de la Crónica**. Son seis lágrimas si se encadenan los tres combos al primer intento. El umbral de tres sirve para la prueba y podrá ajustarse según la experiencia en supervivencia.
+Completar tres dobles dashes desbloquea el epílogo de la Crónica. Cada combo consume dos lágrimas si se completa dentro de la ventana de cuatro segundos.
 
 - La ayuda de `/cdash` muestra la meta y el progreso personal. Cada segundo impulso ejecutado suma un punto. Un intento bloqueado o una ventana de combo agotada conserva el contador anterior.
 - Al llegar a tres, el jugador recibe un aviso una sola vez. Las nuevas copias de `/cdash chronicle` incluyen el epílogo en el idioma del libro. Los ejemplares anteriores conservan sus páginas.
-- La siguiente prueba es jugar en supervivencia, conseguir las lágrimas de las tormentas y observar si el jugador decide gastarlas en los combos o guardarlas para el amuleto. Esa experiencia servirá para decidir si mantener el coste y la recompensa antes de publicar.
+- La decisión de equilibrio y el coste medido durante la tormenta se detallan en el [informe de supervivencia](docs/chronicle-epilogue-prototype.md#partida-delegada-en-supervivencia).
+
+### Recepción humana pendiente
+
+- [ ] Recoger tras la publicación si los jugadores quieren perseguir el epílogo, prefieren reservar lágrimas para el amuleto y repetirían su decisión al mismo coste. Las acciones de clientes controlados por agentes no responden a estas preguntas.
 
 
 

@@ -3,13 +3,13 @@
 Storm-powered movement and progression for Minecraft servers. During thunderstorms, players can obtain Celestial Tears,
 use them to perform fast aerial dashes, and craft a Celestial Amulet for emergency purification.
 
-**Version:** 1.2.1
+**Version:** 1.3.0
 
 **License:** MIT
 
 **Requirements:** CelestialDash targets Java 17 and uses Bukkit APIs shared by Spigot, Paper and Purpur for Minecraft 1.20 and newer. Use the Java version required by your server build.
 
-[Upgrade to 1.2.1](releases/1.2.1.md) · [1.1.8 installation guide](docs/install-and-upgrade.md) · [1.1.8 installation test results](docs/install-validation-1.1.8.md)
+[Upgrade to 1.3.0](releases/1.3.0.md) · [1.1.8 installation guide](docs/install-and-upgrade.md) · [1.1.8 installation test results](docs/install-validation-1.1.8.md)
 
 ## Tested server compatibility
 
@@ -30,7 +30,7 @@ The 1.2.1 language update also passed configuration migration and localized item
 
 ## Roadmap
 
-See [the development roadmap](ROADMAP.md) for planned releases and [the 1.2.1 release notes](releases/1.2.1.md) for the changes in this build.
+See [the development roadmap](ROADMAP.md) for planned releases and [the 1.3.0 release notes](releases/1.3.0.md) for the changes in this build.
 
 The [1.1.8 validation report](docs/validation-1.1.8.md) records the real-server crafting, WorldGuard and mechanics checks on Paper 1.20 and 26.3.
 
@@ -116,7 +116,7 @@ On Minecraft 1.20.5 and newer, the book uses the native enchantment glint overri
 carrying any actual enchantment. Earlier 1.20 servers receive the same non-editable book without a fake enchantment or
 visual glint.
 
-#### Chronicle epilogue (1.3.0 prototype)
+#### Chronicle epilogue
 
 Complete three double dashes to unlock the ending of *The Falling Sky*. Each successful second impulse counts once.
 Three successful combos cost six Tears. Check your personal progress with `/cdash` or `/cdash help`. It survives
@@ -268,14 +268,14 @@ Amulets use the configured appearance. Existing Tears remain valid when `tear-cu
 appearance is not changed retroactively. In particular, setting `tear-custom-model-data: 0` prevents the custom model
 from being added to new Tears; it does not remove the model stored on existing Tears.
 
-When upgrading an existing server to the official pack, copy `resource-pack.url` and `resource-pack.sha1` together from the `config.yml` inside the new JAR. For example, these are the values for **1.2.1**:
+When upgrading an existing server to the official pack, copy `resource-pack.url` and `resource-pack.sha1` together from the `config.yml` inside the new JAR. For example, these are the values for **1.3.0**:
 
 ```yml
 tear-custom-model-data: 22001
 
 resource-pack:
   enabled: true
-  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.2.1/CelestialDash-Resource-Pack-1.2.1.zip"
+  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.3.0/CelestialDash-Resource-Pack-1.3.0.zip"
   sha1: "71614664213a919ec735258bea6c9940f5ffe245"
   required: false
 

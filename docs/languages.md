@@ -1,6 +1,6 @@
 # Server languages
 
-These settings are available in CelestialDash 1.2.1. The earlier 1.1.8 JAR uses text settings in `config.yml`.
+Server language settings are available from CelestialDash 1.2.1. The earlier 1.1.8 JAR uses text settings in `config.yml`.
 
 ## Switch to Spanish
 
@@ -33,15 +33,15 @@ items:
 | Catalogue section | What to edit |
 | --- | --- |
 | `messages` | Chat, command help, permission errors and amulet charge notifications. |
-| `challenge` (1.3.0 prototype) | Progress, completion help and the unlock notice use the server language. Keep `%progress%` and `%goal%` in the help lines and `%label%` in the recovery command. |
+| `challenge` (1.3.0) | Progress, completion help and the unlock notice use the server language. Keep `%progress%` and `%goal%` in the help lines and `%label%` in the recovery command. |
 | `dash-action-bar` | Ready, cooldown and second-dash text. An empty string hides that state. |
 | `resource-pack.prompt` | The prompt shown with the next pack offer. The pack URL, hash and delivery settings stay in `config.yml`. |
 | `items.tear` and `items.amulet` | Display name and a YAML list of lore lines. Amulet lore can show current and maximum charges. |
-| `chronicle` | Book title, author, delivery notice and story. Use a list of text blocks under `pages`. In the 1.3.0 prototype, `epilogue-pages` uses the same format and book language. Blank lines separate paragraphs and the plugin wraps them for the Minecraft book. Keep the title within 32 characters. |
+| `chronicle` | Book title, author, delivery notice and story. Use a list of text blocks under `pages`. From 1.3.0, `epilogue-pages` uses the same format and book language. Blank lines separate paragraphs and the plugin wraps them for the Minecraft book. Keep the title within 32 characters. |
 
 When updating a translation, compare its keys with the English catalogue shipped in the new JAR. Existing translation files are preserved on reload and upgrade. Use new copies of items and books to check changed text. Books already in players' inventories keep the text they received.
 
-On upgrade from 1.2.1, the prototype supplies missing challenge and epilogue entries from the matching bundled language where available. You can add those keys to your existing file to customise them.
+On upgrade from 1.2.1, 1.3.0 supplies missing challenge and epilogue entries from the matching bundled language where available. You can add those keys to your existing file to customise them.
 
 ## Upgrade a customized 1.1.8 server
 
