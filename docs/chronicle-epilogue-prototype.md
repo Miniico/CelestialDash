@@ -39,6 +39,14 @@ El 29 de noviembre de 2026 un cliente de protocolo jugó en español en Paper 1.
 
 El libro en español añadió tres páginas a las seis originales. El ejemplar antiguo conservó las seis. Mantenemos el coste inicial porque los seis impulsos ya sirven para desplazarse y permiten desbloquear el relato durante la misma tormenta. Conseguir netherita sigue dando un motivo para reservar cuatro lágrimas para el amuleto. La sesión mide el tiempo bajo tormenta continua y el gasto del reto. La espera hasta que empiece una tormenta y la obtención de netherita quedan fuera de la medición.
 
+Después de abrir el libro, el cliente continuó recogiendo lágrimas en la misma partida de Paper 1.20. Alcanzó diez recogidas en 16 min 15 s desde la entrada, incluidas las reconexiones. Terminó con cuatro lágrimas, los dos libros y el contador en 3/3.
+
+### Repetición en Paper 26.3
+
+En un primer mundo, el cliente recogió una lágrima antes de morir por el ataque de un zombi. La segunda partida comenzó desde cero en otro mundo llano, con tormenta preparada y aparición de criaturas desactivada. El servidor desconectó al cliente de protocolo durante su recorrido. Tras reconectar recuperó sus tres lágrimas y siguió recogiendo las demás. Los intervalos de generación fueron de al menos 60 segundos, incluida la pausa.
+
+Desde la entrada en ese segundo mundo pasaron **8 min 44 s** hasta reunir las seis lágrimas. Los tres combos dejaron saldos de cuatro, dos y cero, y el contador llegó a 3/3. El cliente recibió la confirmación de apertura del libro en español con nueve páginas y conservó su copia original de seis.
+
 ## Recepción de jugadores humanos
 
 Permanece pendiente conocer si las personas quieren perseguir el epílogo o reservar lágrimas para el amuleto, y si repetirían su decisión al mismo coste. La partida delegada puede comprobar el ciclo de obtención y gasto y apoyar una decisión inicial de diseño; no mide diversión, interés narrativo ni preferencias humanas. Estas preguntas se recogerán por separado tras publicar la versión.
