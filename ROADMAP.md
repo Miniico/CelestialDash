@@ -1,12 +1,28 @@
 # Roadmap de CelestialDash
 
-Plan de desarrollo a partir de la versión 1.1.7. Actualizado el 2026-11-28.
+Actualizado el 29 de noviembre de 2026. La versión estable es **1.2.1**. El reto de la Crónica está en pruebas como **1.3.0-SNAPSHOT**. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
 
-La prioridad es consolidar las mecánicas actuales, validar su experiencia con jugadores y después ampliar la progresión. Las versiones son objetivos de planificación; no tienen fechas de entrega comprometidas.
+## Cómo elegimos la versión
+
+Partimos siempre de la **última versión estable publicada**. Antes de asignar número, agrupamos los cambios que llegarán juntos y elegimos el salto de mayor impacto para quienes juegan, administran servidores o integran el plugin. Usamos el esquema [mayor.menor.parche de SemVer](https://semver.org/lang/es/).
+
+| Salto | Cuándo se aplica | Ejemplo desde 1.2.1 |
+| --- | --- | --- |
+| Parche | Corrige el comportamiento prometido y conserva la compatibilidad. | **1.2.2** si se corrige un cobro duplicado de lágrimas. |
+| Menor | Añade una capacidad compatible. Los mundos, objetos, permisos, comandos y configuraciones existentes siguen funcionando. El parche vuelve a cero. | **1.3.0** si se entrega el reto personal de tres dobles dashes con progreso persistente y epílogo desbloqueable. |
+| Mayor | Rompe una compatibilidad anunciada o exige una migración manual para seguir usando algo que ya funcionaba. El menor y el parche vuelven a cero. | **2.0.0** si se retira el soporte para Paper 1.20 o los amuletos existentes dejan de funcionar sin conversión manual. |
+
+Una corrección de documentación, una imagen promocional o una nueva ronda de pruebas por sí solas conservan la versión del plugin. Se pueden reunir varias funciones compatibles en la misma menor. Un parche urgente puede salir como `1.2.2` mientras continúa el desarrollo de `1.3.0`.
+
+**Del prototipo a la publicación.** En desarrollo Maven usa `X.Y.Z-SNAPSHOT`. Si distribuimos una compilación concreta para pruebas, la identificamos como `X.Y.Z-beta.1`, `beta.2`, etc. Para publicar la estable revisamos el alcance real y su compatibilidad, cerramos los criterios de salida y usamos el mismo `X.Y.Z` en Maven, el JAR, la etiqueta `vX.Y.Z` y las fichas públicas. Cada versión publicada conserva su identificador.
+
+**Decisión actual.** El cambio que justifica una menor es que cada jugador puede avanzar hacia una recompensa y conservar el progreso entre sesiones. Las pruebas técnicas del prototipo están completas. La decisión de incluir el reto en la estable **1.3.0** queda pendiente de la prueba en supervivencia. Si se descarta y el próximo envío contiene solo correcciones, le corresponderá un parche.
+
+**Historial.** La secuencia pública pasó de [1.1.8](https://github.com/Miniico/CelestialDash/releases/tag/v1.1.8) a [1.2.1](https://github.com/Miniico/CelestialDash/releases/tag/v1.2.1). Los números 1.1.9 y 1.2.0 identificaban etapas internas de este plan. La 1.2.1 incorporó los idiomas editables y conserva su número histórico. En adelante, las etapas que todavía no tengan un alcance definido llevarán un nombre de trabajo.
 
 ## Cómo seguir este roadmap
 
-- Trabajar las etapas en orden, empezando por 1.1.8.
+- Revisar primero las tareas abiertas de la etapa activa. La próxima es validar el reto en supervivencia.
 - Marcar una tarea como completada únicamente cuando su implementación y validación estén terminadas.
 - Registrar las decisiones de diseño y enlazar los commits, PR o resultados de pruebas que las justifican.
 - Distinguir las pruebas automáticas de las comprobaciones en servidores reales.
@@ -46,7 +62,7 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 
 **Validación del clima (2026-10-28):** compilación y suite Maven verificadas con Java 17; 64 pruebas aprobadas, sin fallos ni omisiones. Las pruebas distinguen cielo despejado, lluvia normal, tormenta eléctrica y truenos sin lluvia, y conservan las comprobaciones de cooldown y reconexión. La comprobación manual del cambio en servidor real sigue pendiente.
 
-## 1.1.9 — Experiencia de juego
+## Experiencia de juego (hito interno 1.1.9)
 
 **Objetivo:** comunicar mejor el estado de las mecánicas.
 
@@ -55,7 +71,7 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 - [x] Mostrar las cargas restantes del amuleto. En Minecraft 1.20 y 26.3, tres purificaciones con el primer amuleto mostraron `2/3`, `1/3` y el aviso de agotamiento `0/3` sobre la barra rápida. En ambos clientes desapareció el primer amuleto y la descripción del segundo siguió mostrando `3/3`. La prueba usó dos amuletos de prueba en un mundo separado por versión, con el cooldown a cero y veneno reaplicado entre usos. La suite de 151 pruebas incluye la recuperación del máximo de amuletos antiguos y su conservación tras una recarga. [Configuración del amuleto](README.md#celestial-amulet).
 - [x] Mejorar la ayuda de comandos para jugadores y administradores. En Paper 1.20 y 26.3, un jugador pudo recuperar su Crónica y los cuatro comandos administrativos le denegaron el acceso. Con permiso de administrador se ejecutaron los ejemplos de entrega de lágrimas y crónicas, reenvío del pack y recarga con `/celestialdash` y `/cdash`. Ambos clientes mostraron la solicitud opcional del pack y registraron su rechazo. La suite de 163 pruebas incluye 12 nuevas sobre ayuda, permisos, ejemplos y autocompletado. [Guía de comandos](README.md#commands).
 
-## 1.2.0 — Distribución y compatibilidad
+## Distribución y compatibilidad (hito interno 1.2.0)
 
 **Objetivo:** facilitar la instalación, actualización y publicación.
 
@@ -88,12 +104,12 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 - [x] Medir el impacto de las partículas con seis jugadores haciendo dash a la vez. En Paper 1.20 la media pasó de 0,533 a 0,597 ms por tick. En Paper 26.3 pasó de 0,726 a 0,711 ms. Ninguno de los 3.840 ticks medidos superó los 50 ms. Se mantienen los valores por defecto. [Método, tráfico por cliente y resultados por ronda](docs/particle-performance-2026-11-28.md).
 - [x] Registrar los resultados y elegir el alcance de la 1.3.0. Se mantiene el equilibrio inicial del amuleto y del dash por decisión de diseño. La medición con seis clientes respalda conservar las partículas por defecto en los dos servidores probados. Sigue abierta la validación con jugadores de cuánto les interesa una nueva meta de progresión.
 
-## 1.3.0 — Progresión celestial
+## Progresión celestial (objetivo 1.3.0, en pruebas)
 
 **Objetivo:** dar objetivos a medio plazo dentro del ciclo tormenta → lágrimas → dash/amuleto.
 
 - [x] Elegir un desafío personal de dominio del segundo dash. El combo ya tiene una señal de disponibilidad y su ejecución está probada. Una recompensa narrativa da a los jugadores un motivo para gastar lágrimas en dominarlo, mientras el amuleto sigue siendo una razón para guardarlas.
-- [ ] Diseñar y probar un prototipo de la ampliación elegida.
+- [x] Diseñar y probar el reto de los tres dobles dashes. El prototipo `1.3.0-SNAPSHOT` superó 201 pruebas automáticas y 15 comprobaciones en cada servidor. [Pruebas en Paper 1.20 y 26.3](docs/chronicle-epilogue-prototype.md).
 - [ ] Ajustar costes y recompensas sin dejar obsoletas las mecánicas originales.
 - [ ] Validar la progresión con jugadores antes de publicarla.
 
@@ -101,11 +117,11 @@ Los casos de crafteo múltiple se completaron en la repetición del 2026-11-24. 
 
 ### Primer prototipo
 
-El objetivo inicial será **completar tres dobles dashes para desbloquear un epílogo de la Crónica**. Son seis lágrimas si se encadenan los tres combos al primer intento. El umbral de tres sirve para la prueba y podrá ajustarse según la experiencia en supervivencia.
+El prototipo propone **completar tres dobles dashes para desbloquear un epílogo de la Crónica**. Son seis lágrimas si se encadenan los tres combos al primer intento. El umbral de tres sirve para la prueba y podrá ajustarse según la experiencia en supervivencia.
 
-- El jugador podrá descubrir la meta y consultar su progreso en la ayuda de `/cdash`. Cada segundo impulso ejecutado suma un punto. Un intento bloqueado o una ventana de combo agotada conserva el contador anterior.
-- Al llegar a tres, el jugador recibirá un aviso una sola vez. Podrá leer el epílogo en las nuevas copias que recupere con `/cdash chronicle`, en el idioma configurado para su libro. Los ejemplares que ya tenga conservarán sus páginas.
-- Para dar por probado el prototipo, un jugador deberá poder salir con dos combos, volver tras un reinicio, completar el tercero y recuperar el libro con el epílogo. Se comprobará también que otro jugador mantiene su propio progreso y que un cuarto combo no repite el aviso. Después se evaluará con jugadores si merece la pena perseguir esa recompensa.
+- La ayuda de `/cdash` muestra la meta y el progreso personal. Cada segundo impulso ejecutado suma un punto. Un intento bloqueado o una ventana de combo agotada conserva el contador anterior.
+- Al llegar a tres, el jugador recibe un aviso una sola vez. Las nuevas copias de `/cdash chronicle` incluyen el epílogo en el idioma del libro. Los ejemplares anteriores conservan sus páginas.
+- La siguiente prueba es jugar en supervivencia, conseguir las lágrimas de las tormentas y observar si el jugador decide gastarlas en los combos o guardarlas para el amuleto. Esa experiencia servirá para decidir si mantener el coste y la recompensa antes de publicar.
 
 
 
