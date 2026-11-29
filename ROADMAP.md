@@ -2,6 +2,48 @@
 
 Actualizado el 29 de noviembre de 2026. La versión estable **1.3.0** incorpora el epílogo de la Crónica. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
 
+## Próximas versiones
+
+**El siguiente hito es la 1.4.0, el diario personal.** Aprovecha el progreso que la 1.3.0 ya guarda y se puede probar jugando en solitario. Las versiones siguientes son objetivos de desarrollo. El número definitivo se asigna al cerrar el alcance de cada entrega.
+
+### 1.4.0 — Diario personal
+
+- [ ] Añadir `/cdash journal` a la ayuda. Mostrar el progreso hacia el epílogo, el primer amuleto fabricado y la primera purificación lograda. Registrar la fecha al alcanzar cada hito por primera vez.
+- [ ] **Primera tarea:** abrir datos de jugadores de la 1.3.0 con progreso 0/3, 2/3 y 3/3. Para quien ya completó el reto, mostrar «completado antes de iniciar el diario». Empezar a registrar crafteos y purificaciones desde la actualización.
+- [ ] **Prueba de salida:** dos jugadores alcanzan hitos distintos. Tras reiniciar, cada uno conserva su progreso y las fechas originales. Quien ya desbloqueó el epílogo puede pedir otra copia de la Crónica con el final.
+
+### 1.5.0 — Recorridos de dash
+
+- [ ] Permitir que un administrador marque salida, puntos de paso y meta en un mundo existente. Un jugador podrá elegir una ruta, iniciarla y completarla en solitario usando al menos un doble dash.
+- [ ] **Prueba de salida:** completar una ruta con dos puntos intermedios y recibir la confirmación una sola vez. Saltarse un punto impide completarla. Morir, teletransportarse o cambiar de mundo cancela ese intento y permite volver a empezar.
+
+### 1.6.0 — Contrarreloj y marcas personales
+
+- [ ] Añadir una modalidad cronometrada a los recorridos. Mostrar el tiempo al llegar a meta, la mejor marca personal y la diferencia entre ambas.
+- [ ] **Prueba de salida:** correr la misma ruta dos veces y conservar la mejor marca tras reiniciar. Abandonar a mitad de carrera conserva el récord. Si el administrador mueve un punto, empezar una clasificación para la nueva disposición.
+
+### 1.7.0 — Altar de recarga del amuleto
+
+- [ ] Permitir al administrador habilitar un altar en una ubicación concreta. Probar como coste inicial una lágrima por recuperar una carga de un amuleto parcialmente gastado. La última carga sigue consumiendo el objeto.
+- [ ] **Prueba de salida:** con dos amuletos distintos, recargar únicamente el elegido y respetar su capacidad original. Probar un amuleto lleno, una lágrima vanilla y un altar bloqueado por WorldGuard. En los tres casos deben conservarse objetos y cargas.
+
+### 1.8.0 — Reglas por mundo
+
+- [ ] Permitir que un servidor ajuste la generación de lágrimas y la recarga del dash por mundo. Los mundos sin perfil heredan la configuración global. Documentar cómo se combinan los perfiles con las listas de mundos excluidos y sus permisos existentes.
+- [ ] **Prueba de salida:** configurar un mundo de supervivencia y otro de recorridos con reglas distintas. Cambiar de mundo durante una recarga debe respetar el tiempo que ya quedaba. Verificar también la actualización de un servidor que solo tiene ajustes globales.
+
+### 1.9.0 — Expedición cooperativa de tormenta
+
+- [ ] Permitir que varios jugadores se inscriban en una expedición y activen balizas distintas con un doble dash durante la misma tormenta. Completar el recorrido conjunto desbloquea una entrada del diario a quienes contribuyeron.
+- [ ] **Prueba de salida:** dos jugadores activan balizas diferentes y cada uno recibe el hito una vez. Un espectador y un participante sin contribuciones quedan fuera de la recompensa. Si termina la tormenta antes de la última baliza, el siguiente intento empieza desde cero.
+
+### 1.10.0 — Integración con otros plugins
+
+- [ ] Exponer eventos documentados al completar un hito del diario, un recorrido y una expedición. Añadir a PlaceholderAPI el progreso de la Crónica y la mejor marca de un recorrido para que los servidores puedan mostrarlos en sus marcadores.
+- [ ] **Prueba de salida:** un plugin de ejemplo recibe un único evento por finalización y puede identificar al jugador y al objetivo. Comprobar el marcador antes y después de una carrera y repetir el arranque sin PlaceholderAPI.
+
+Cada hito se probará en Paper 1.20 y 26.3, incluida la actualización desde la estable anterior. Los cambios de texto usarán los catálogos de idiomas existentes. Si un hito se fusiona con otro o se aplaza, se ajustará la numeración prevista antes de publicar. Los parches se reservarán para correcciones comprobadas.
+
 ## Cómo elegimos la versión
 
 Partimos siempre de la **última versión estable publicada**. Antes de asignar número, agrupamos los cambios que llegarán juntos y elegimos el salto de mayor impacto para quienes juegan, administran servidores o integran el plugin. Usamos el esquema [mayor.menor.parche de SemVer](https://semver.org/lang/es/).
