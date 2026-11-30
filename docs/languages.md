@@ -34,7 +34,7 @@ items:
 | --- | --- |
 | `messages` | Chat, command help, permission errors and amulet charge notifications. |
 | `challenge` (1.3.0) | Progress, completion help and the unlock notice use the server language. Keep `%progress%` and `%goal%` in the help lines and `%label%` in the recovery command. |
-| `journal` (1.4.0-SNAPSHOT) | Journal labels, chapter buttons and milestone states follow the Chronicle language. The command help description uses the server language. Keep `%progress%` and `%goal%` in `journal.progress`. |
+| `journal` (1.4.0) | Journal labels, chapter buttons and milestone states follow the Chronicle language. The command help description uses the server language. Keep `%progress%` and `%goal%` in `journal.progress`. |
 | `dash-action-bar` | Ready, cooldown and second-dash text. An empty string hides that state. |
 | `resource-pack.prompt` | The prompt shown with the next pack offer. The pack URL, hash and delivery settings stay in `config.yml`. |
 | `items.tear` and `items.amulet` | Display name and a YAML list of lore lines. Amulet lore can show current and maximum charges. |

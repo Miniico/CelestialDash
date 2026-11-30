@@ -1,10 +1,10 @@
 # Roadmap de CelestialDash
 
-Actualizado el 30 de noviembre de 2026. La versión estable **1.3.0** incorpora el epílogo de la Crónica. El diario personal está en desarrollo como **1.4.0-SNAPSHOT**. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
+Actualizado el 30 de noviembre de 2026. La versión estable **1.4.0** incorpora el diario personal y la lectura por capítulos. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
 
 ## Próximas versiones
 
-**El siguiente hito es la 1.4.0, el diario personal.** Aprovecha el progreso que la 1.3.0 ya guarda y se puede probar jugando en solitario. Las versiones siguientes son objetivos de desarrollo. El número definitivo se asigna al cerrar el alcance de cada entrega.
+**El siguiente hito es la 1.5.0, los recorridos de dash.** La primera tarea es permitir que un administrador defina la salida, los puntos intermedios y la meta de una ruta. Las versiones siguientes son objetivos de desarrollo. El número definitivo se asigna al cerrar el alcance de cada entrega.
 
 ### 1.4.0 — Diario personal
 
@@ -51,17 +51,17 @@ Cada hito se probará en Paper 1.20 y 26.3, incluida la actualización desde la 
 
 Partimos siempre de la **última versión estable publicada**. Antes de asignar número, agrupamos los cambios que llegarán juntos y elegimos el salto de mayor impacto para quienes juegan, administran servidores o integran el plugin. Usamos el esquema [mayor.menor.parche de SemVer](https://semver.org/lang/es/).
 
-| Salto | Cuándo se aplica | Ejemplo para el siguiente envío tras 1.3.0 |
+| Salto | Cuándo se aplica | Ejemplo para el siguiente envío tras 1.4.0 |
 | --- | --- | --- |
-| Parche | Corrige el comportamiento prometido y conserva la compatibilidad. | **1.3.1** si se corrige un cobro duplicado de lágrimas. |
-| Menor | Añade una capacidad compatible. Los mundos, objetos, permisos, comandos y configuraciones existentes siguen funcionando. El parche vuelve a cero. | **1.4.0** si se añade otra función compatible. |
+| Parche | Corrige el comportamiento prometido y conserva la compatibilidad. | **1.4.1** si se corrige un cobro duplicado de lágrimas. |
+| Menor | Añade una capacidad compatible. Los mundos, objetos, permisos, comandos y configuraciones existentes siguen funcionando. El parche vuelve a cero. | **1.5.0** si se añaden los recorridos de dash. |
 | Mayor | Rompe una compatibilidad anunciada o exige una migración manual para seguir usando algo que ya funcionaba. El menor y el parche vuelven a cero. | **2.0.0** si se retira el soporte para Paper 1.20 o los amuletos existentes dejan de funcionar sin conversión manual. |
 
-Una corrección de documentación, una imagen promocional o una nueva ronda de pruebas por sí solas conservan la versión del plugin. Se pueden reunir varias funciones compatibles en la misma menor. Tras publicar `1.3.0`, un parche urgente podría salir como `1.3.1` mientras continúa el desarrollo de la siguiente menor.
+Una corrección de documentación, una imagen promocional o una nueva ronda de pruebas por sí solas conservan la versión del plugin. Se pueden reunir varias funciones compatibles en la misma menor. Tras publicar `1.4.0`, un parche urgente podría salir como `1.4.1` mientras continúa el desarrollo de la siguiente menor.
 
 **Del prototipo a la publicación.** En desarrollo Maven usa `X.Y.Z-SNAPSHOT`. Si distribuimos una compilación concreta para pruebas, la identificamos como `X.Y.Z-beta.1`, `beta.2`, etc. Para publicar la estable revisamos el alcance real y su compatibilidad, cerramos los criterios de salida y usamos el mismo `X.Y.Z` en Maven, el JAR, la etiqueta `vX.Y.Z` y las fichas públicas. Cada versión publicada conserva su identificador.
 
-**Decisión de versión.** Pasamos de 1.2.1 a **1.3.0** porque el reto añade progreso personal persistente y una recompensa narrativa. Los mundos, los objetos y la configuración existente siguen funcionando.
+**Decisión de versión.** Pasamos de 1.3.0 a **1.4.0** porque el diario añade hitos personales y permite leer los capítulos desbloqueados desde el chat. Los mundos, los objetos y la configuración existente siguen funcionando.
 
 **Historial.** La secuencia pública pasó de [1.1.8](https://github.com/Miniico/CelestialDash/releases/tag/v1.1.8) a [1.2.1](https://github.com/Miniico/CelestialDash/releases/tag/v1.2.1). Los números 1.1.9 y 1.2.0 identificaban etapas internas de este plan. La 1.2.1 incorporó los idiomas editables y conserva su número histórico. En adelante, las etapas que todavía no tengan un alcance definido llevarán un nombre de trabajo.
 

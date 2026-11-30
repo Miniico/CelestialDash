@@ -3,13 +3,13 @@
 Storm-powered movement and progression for Minecraft servers. During thunderstorms, players can obtain Celestial Tears,
 use them to perform fast aerial dashes, and craft a Celestial Amulet for emergency purification.
 
-**Stable release:** 1.3.0 · **Development build:** 1.4.0-SNAPSHOT
+**Stable release:** 1.4.0
 
 **License:** MIT
 
 **Requirements:** CelestialDash targets Java 17 and uses Bukkit APIs shared by Spigot, Paper and Purpur for Minecraft 1.20 and newer. Use the Java version required by your server build.
 
-[Upgrade to 1.3.0](releases/1.3.0.md) · [1.1.8 installation guide](docs/install-and-upgrade.md) · [1.1.8 installation test results](docs/install-validation-1.1.8.md)
+[Upgrade to 1.4.0](releases/1.4.0.md) · [1.1.8 installation guide](docs/install-and-upgrade.md) · [1.1.8 installation test results](docs/install-validation-1.1.8.md)
 
 ## Tested server compatibility
 
@@ -30,7 +30,7 @@ The 1.2.1 language update also passed configuration migration and localized item
 
 ## Roadmap
 
-See [the development roadmap](ROADMAP.md) for upcoming features and [the 1.3.0 release notes](releases/1.3.0.md) for the current stable release.
+See [the development roadmap](ROADMAP.md) for upcoming features and [the 1.4.0 release notes](releases/1.4.0.md) for the current stable release.
 
 The [1.1.8 validation report](docs/validation-1.1.8.md) records the real-server crafting, WorldGuard and mechanics checks on Paper 1.20 and 26.3.
 
@@ -126,9 +126,9 @@ After the third combo, use `/cdash chronicle` to get a copy with the epilogue in
 Books you already own keep their original pages. A newly issued copy reflects the recipient's progress.
 Administrators can edit the ending under `chronicle.epilogue-pages` in the language files.
 
-#### Personal journal (1.4.0-SNAPSHOT)
+#### Personal journal (1.4.0)
 
-Open `/cdash journal` to see your double-dash progress and the date you first crafted an amulet or successfully purified yourself. The journal records dates in UTC. Players who already reached 3/3 in 1.3.0 see their epilogue listed as completed before the journal began. Earlier crafts and purifications start being tracked with this update.
+Open `/cdash journal` to see your double-dash progress and the date you first crafted an amulet or successfully purified yourself. The journal records dates in UTC. Players who already reached 3/3 in 1.3.0 see their epilogue listed as completed before the journal began. The journal starts tracking crafts and purifications when you install this update.
 
 Select **Read the Chronicle** to open the story. Completing the third double dash also gives you a **Read the epilogue** chat button. You can reopen either unlocked chapter from the journal at any time, including with a full inventory. On Paper servers with the native dialog API the chapter opens in a scrollable window. On older servers and Spigot it opens as a virtual book. Both readers use the configured Chronicle language.
 
@@ -274,14 +274,14 @@ Amulets use the configured appearance. Existing Tears remain valid when `tear-cu
 appearance is not changed retroactively. In particular, setting `tear-custom-model-data: 0` prevents the custom model
 from being added to new Tears; it does not remove the model stored on existing Tears.
 
-When upgrading an existing server to the official pack, copy `resource-pack.url` and `resource-pack.sha1` together from the `config.yml` inside the new JAR. For example, these are the values for **1.3.0**:
+When upgrading an existing server to the official pack, copy `resource-pack.url` and `resource-pack.sha1` together from the `config.yml` inside the new JAR. For example, these are the values for **1.4.0**:
 
 ```yml
 tear-custom-model-data: 22001
 
 resource-pack:
   enabled: true
-  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.3.0/CelestialDash-Resource-Pack-1.3.0.zip"
+  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.4.0/CelestialDash-Resource-Pack-1.4.0.zip"
   sha1: "71614664213a919ec735258bea6c9940f5ffe245"
   required: false
 
@@ -318,7 +318,7 @@ console, use an online player's name for `give`, `chronicle give` and `pack send
 
 | Command                                  | Permission                | Description                                                                                                                                                            |
 |------------------------------------------|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `/celestialdash journal [story\|epilogue]` | `celestialdash.chronicle` | Shows your milestones or opens a chapter for reading (1.4.0-SNAPSHOT). |
+| `/celestialdash journal [story\|epilogue]` | `celestialdash.chronicle` | Shows your milestones or opens a chapter for reading (1.4.0). |
 | `/celestialdash chronicle`               | `celestialdash.chronicle` | Recovers a localized copy of *The Falling Sky* for yourself without resetting its one-time delivery marker. Subject to the configured recovery cooldown.               |
 | `/celestialdash give <player> <amount>`  | `celestialdash.admin`     | Gives valid Celestial Tears to an online player. Any overflow is dropped at the player's location.                                                                     |
 | `/celestialdash chronicle give <player>` | `celestialdash.admin`     | Gives an online player a localized replacement copy of *The Falling Sky*. It does not reset their one-time delivery marker; any overflow is dropped at their location. |
