@@ -1,6 +1,6 @@
 # Roadmap de CelestialDash
 
-Actualizado el 29 de noviembre de 2026. La versión estable **1.3.0** incorpora el epílogo de la Crónica. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
+Actualizado el 30 de noviembre de 2026. La versión estable **1.3.0** incorpora el epílogo de la Crónica. El diario personal está en desarrollo como **1.4.0-SNAPSHOT**. [Versiones publicadas](https://github.com/Miniico/CelestialDash/releases).
 
 ## Próximas versiones
 
@@ -8,9 +8,12 @@ Actualizado el 29 de noviembre de 2026. La versión estable **1.3.0** incorpora 
 
 ### 1.4.0 — Diario personal
 
-- [ ] Añadir `/cdash journal` a la ayuda. Mostrar el progreso hacia el epílogo, el primer amuleto fabricado y la primera purificación lograda. Registrar la fecha al alcanzar cada hito por primera vez.
-- [ ] **Primera tarea:** abrir datos de jugadores de la 1.3.0 con progreso 0/3, 2/3 y 3/3. Para quien ya completó el reto, mostrar «completado antes de iniciar el diario». Empezar a registrar crafteos y purificaciones desde la actualización.
-- [ ] **Prueba de salida:** dos jugadores alcanzan hitos distintos. Tras reiniciar, cada uno conserva su progreso y las fechas originales. Quien ya desbloqueó el epílogo puede pedir otra copia de la Crónica con el final.
+- [x] Añadir `/cdash journal` a la ayuda. Mostrar el progreso hacia el epílogo, el primer amuleto fabricado y la primera purificación lograda. Registrar la primera fecha en UTC.
+- [x] Leer los datos de la 1.3.0 con progreso 0/3, 2/3 y 3/3. Quien completó el reto antes de actualizar ve «Completado antes de iniciar el diario». El registro de crafteos y purificaciones empieza al actualizar.
+- [x] Verificar que los hitos y sus fechas pertenecen al jugador, sobreviven al reinicio y respetan el desbloqueo de la Crónica. La suite incluye la recuperación de una copia con el final.
+- [x] Añadir el botón «Leer epílogo» y la lectura por capítulo desde el diario. En Paper 1.20 el epílogo en español abrió un libro virtual de dos páginas; en 26.3 abrió un diálogo nativo con el texto completo. Se comprobó el inventario antes y después de leer.
+
+El candidato superó 236 pruebas Maven y 65 comprobaciones con clientes de protocolo en servidores Paper (32 en 1.20 y 33 en 26.3). Se prepararon ingredientes, veneno y contadores heredados para comprobar el crafteo, la purificación y el tercer doble salto mediante interacciones reales del cliente.
 
 ### 1.5.0 — Recorridos de dash
 

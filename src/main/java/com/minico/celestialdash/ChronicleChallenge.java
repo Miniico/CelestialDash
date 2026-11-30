@@ -38,8 +38,10 @@ final class ChronicleChallenge {
         // The capped counter is also the one-time notification marker. Store it before notifying.
         player.getPersistentDataContainer().set(PROGRESS_KEY, PersistentDataType.INTEGER, next);
         if (next == REQUIRED_SECOND_DASHES) {
+            PlayerJournal.record(player, PlayerJournal.Milestone.EPILOGUE);
             player.sendMessage(ChatColor.translateAlternateColorCodes('&',
                     plugin.getLanguages().text("challenge.unlocked")));
+            JournalCommand.sendReadEpilogue(plugin, player);
         }
     }
 }

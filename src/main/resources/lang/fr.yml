@@ -1,3 +1,16 @@
+journal:
+  title: "Journal personnel"
+  help: "Ouvrir le journal et lire les chapitres débloqués"
+  progress: "Doubles sauts : %progress%/%goal%"
+  epilogue-title: "Épilogue"
+  craft: "Première amulette fabriquée"
+  purify: "Première purification"
+  pending: "En attente"
+  legacy: "Accompli avant la création du journal"
+  read-story: "Lire la Chronique"
+  read-epilogue: "Lire l’épilogue"
+  locked: "Effectuez trois doubles sauts pour lire l’épilogue."
+
 chronicle:
   title: "Le ciel qui tombe"
   author: "Dr. Elian Voss"

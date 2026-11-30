@@ -80,7 +80,7 @@ public final class ChronicleHandler implements Listener {
      * @return {@code true} when the inventory overflow was dropped at the player's location
      */
     boolean deliverChronicle(Player player) {
-        LanguageService languages = languagesFor(getClientLocale(player));
+        LanguageService languages = languagesFor(player);
         ItemStack chronicle = CelestialChronicle.create(chronicleKey, languages, ChronicleChallenge.unlocked(player));
         Map<Integer, ItemStack> leftovers = player.getInventory().addItem(chronicle);
         for (ItemStack leftover : leftovers.values()) {
@@ -139,10 +139,10 @@ public final class ChronicleHandler implements Listener {
         }
     }
 
-    private LanguageService languagesFor(String clientLocale) {
+    LanguageService languagesFor(Player player) {
         LanguageService languages = plugin.getLanguages();
         return "server".equalsIgnoreCase(plugin.getConfig().getString("chronicle.language", "client"))
-                ? languages : languages.forLocale(clientLocale);
+                ? languages : languages.forLocale(getClientLocale(player));
     }
 
     @SuppressWarnings("deprecation") // getLocale supports the oldest target server APIs.

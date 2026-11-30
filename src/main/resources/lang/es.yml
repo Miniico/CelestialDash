@@ -1,3 +1,16 @@
+journal:
+  title: "Diario personal"
+  help: "Abrir el diario y leer capítulos desbloqueados"
+  progress: "Saltos dobles: %progress%/%goal%"
+  epilogue-title: "Epílogo"
+  craft: "Primer amuleto fabricado"
+  purify: "Primera purificación"
+  pending: "Pendiente"
+  legacy: "Completado antes de iniciar el diario"
+  read-story: "Leer la Crónica"
+  read-epilogue: "Leer epílogo"
+  locked: "Completa tres saltos dobles para leer el epílogo."
+
 challenge:
   progress: "&7Completa saltos dobles para desbloquear el epílogo de la Crónica: &b%progress%/%goal%"
   completed: "&aSaltos dobles: %progress%/%goal%. &7Lee el epílogo en una copia nueva con &f/%label% chronicle&7."

@@ -1,3 +1,16 @@
+journal:
+  title: "Diario personale"
+  help: "Apri il diario e leggi i capitoli sbloccati"
+  progress: "Salti doppi: %progress%/%goal%"
+  epilogue-title: "Epilogo"
+  craft: "Primo amuleto creato"
+  purify: "Prima purificazione"
+  pending: "In attesa"
+  legacy: "Completato prima della creazione del diario"
+  read-story: "Leggi la Cronaca"
+  read-epilogue: "Leggi l’epilogo"
+  locked: "Completa tre salti doppi per leggere l’epilogo."
+
 chronicle:
   title: "Il cielo che cade"
   author: "Dr. Elian Voss"

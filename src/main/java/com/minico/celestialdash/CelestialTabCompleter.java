@@ -35,10 +35,18 @@ public class CelestialTabCompleter implements TabCompleter {
             if (admin || (sender instanceof Player && sender.hasPermission("celestialdash.chronicle"))) {
                 candidates.add("chronicle");
             }
+            if (sender instanceof Player && sender.hasPermission("celestialdash.chronicle")) {
+                candidates.add("journal");
+            }
             if (admin) {
                 candidates.addAll(List.of("give", "reload", "pack"));
             }
             return complete(args[0], candidates);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("journal") && sender instanceof Player player
+                && player.hasPermission("celestialdash.chronicle")) {
+            return complete(args[1], ChronicleChallenge.unlocked(player)
+                    ? List.of("story", "epilogue") : List.of("story"));
         }
         if (!admin) {
             return List.of();

@@ -42,7 +42,7 @@ permissions:
     default: true
 
   celestialdash.chronicle:
-    description: Allows recovering The Falling Sky with /celestialdash chronicle
+    description: Allows opening the personal journal, reading chapters and recovering The Falling Sky
     default: true
 
   celestialdash.admin:

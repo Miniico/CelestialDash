@@ -1,3 +1,16 @@
+journal:
+  title: "Personal journal"
+  help: "Open your journal and read unlocked chapters"
+  progress: "Double dashes: %progress%/%goal%"
+  epilogue-title: "Epilogue"
+  craft: "First amulet crafted"
+  purify: "First purification"
+  pending: "Pending"
+  legacy: "Completed before the journal began"
+  read-story: "Read the Chronicle"
+  read-epilogue: "Read the epilogue"
+  locked: "Complete three double dashes to read the epilogue."
+
 challenge:
   progress: "&7Complete double dashes to unlock the Chronicle epilogue: &b%progress%/%goal%"
   completed: "&aDouble dashes: %progress%/%goal%. &7Read the epilogue in a new copy with &f/%label% chronicle&7."

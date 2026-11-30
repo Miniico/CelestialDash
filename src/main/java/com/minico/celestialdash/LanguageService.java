@@ -94,11 +94,12 @@ public final class LanguageService {
                     continue;
                 }
                 try {
-                    // Seed only new challenge text for upgrades from pre-challenge catalogues.
+                    // Supply new features in the matching language on existing installations.
                     // Disk entries (including empty lists) remain authoritative; never rewrite them.
                     Map<String, Object> texts = new LinkedHashMap<>();
                     leafValues(resource(code)).forEach((key, value) -> {
-                        if (key.startsWith("challenge.") || key.equals("chronicle.epilogue-pages")) {
+                        if (key.startsWith("challenge.") || key.startsWith("journal.")
+                                || key.equals("chronicle.epilogue-pages")) {
                             texts.put(key, value);
                         }
                     });

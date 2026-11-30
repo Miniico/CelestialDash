@@ -178,8 +178,10 @@ class LanguageServiceTest {
                 languages.strings("chronicle.epilogue-pages"));
         assertEquals(languages.strings("chronicle.epilogue-pages"),
                 languages.forLocale("es_mx").strings("chronicle.epilogue-pages"));
-        for (String key : List.of("challenge.progress", "challenge.completed", "challenge.unlocked")) {
+        for (String key : List.of("challenge.progress", "challenge.completed", "challenge.unlocked",
+                "journal.legacy", "journal.read-epilogue")) {
             assertEquals(LanguageService.bundled("es").text(key), languages.text(key));
+            assertEquals(languages.text(key), languages.forLocale("es_mx").text(key));
         }
         // Existing partial-catalogue fallback stays English rather than becoming bundled Spanish.
         assertEquals(LanguageService.bundled("en").text("messages.cooldown"), languages.text("messages.cooldown"));

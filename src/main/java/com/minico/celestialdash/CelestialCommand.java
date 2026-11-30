@@ -44,6 +44,17 @@ public class CelestialCommand implements CommandExecutor {
             return true;
         }
 
+        if (args[0].equalsIgnoreCase("journal")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage(messages.getChroniclePlayerOnlyMessage());
+            } else if (!player.hasPermission("celestialdash.chronicle")) {
+                player.sendMessage(messages.getNoChroniclePermissionMessage());
+            } else {
+                JournalCommand.show(player, chronicleHandler.languagesFor(player), args, label);
+            }
+            return true;
+        }
+
         // /celestialdash chronicle
         if (args.length == 1 && args[0].equalsIgnoreCase("chronicle")) {
             if (!(sender instanceof Player player)) {
@@ -152,6 +163,7 @@ public class CelestialCommand implements CommandExecutor {
         sender.sendMessage(messages.formatUsageHelp(label));
         if (sender instanceof Player player && player.hasPermission("celestialdash.chronicle")) {
             sender.sendMessage(messages.describeUsage("chronicle", messages.formatUsageChronicle(label)));
+            sender.sendMessage("/" + label + " journal - " + plugin.getLanguages().text("journal.help"));
             int progress = ChronicleChallenge.progress(player);
             if (progress == ChronicleChallenge.REQUIRED_SECOND_DASHES
                     || (plugin.isDoubleDashEnabled() && player.hasPermission("celestialdash.use"))) {

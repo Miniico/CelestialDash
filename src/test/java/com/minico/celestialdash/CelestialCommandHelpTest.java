@@ -4,10 +4,12 @@ import be.seeseemelk.mockbukkit.MockBukkit;
 import be.seeseemelk.mockbukkit.ServerMock;
 import be.seeseemelk.mockbukkit.entity.PlayerMock;
 import org.bukkit.ChatColor;
+import org.bukkit.NamespacedKey;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -75,13 +77,37 @@ class CelestialCommandHelpTest {
         PlayerMock player = player("Reader", false, true);
         List<String> help = run(player, "celestialdash help");
 
-        assertEquals(Set.of("/celestialdash help", "/celestialdash chronicle"), usages(help));
+        assertEquals(Set.of("/celestialdash help", "/celestialdash chronicle", "/celestialdash journal"), usages(help));
         assertTrue(examples(help).isEmpty());
         assertEquals(0, countChronicles(player), "Viewing help must not recover a book");
-        assertEquals(Set.of("help", "chronicle"), Set.copyOf(complete(player, "")));
+        assertEquals(Set.of("help", "chronicle", "journal"), Set.copyOf(complete(player, "")));
+        assertEquals(List.of("story"), complete(player, "journal", ""));
         assertTrue(complete(player, "chronicle", "").isEmpty());
         assertTrue(complete(player, "give", "").isEmpty());
         assertTrue(complete(player, "pack", "").isEmpty());
+    }
+
+    @Test
+    void journalShowsLegacyProgressInBookLanguageAndChecksAccessOnEveryRequest() {
+        plugin.getConfig().set("language", "es");
+        plugin.getConfig().set("chronicle.language", "server");
+        plugin.loadSettings();
+        PlayerMock reader = player("LegacyReader", false, true);
+        var key = new NamespacedKey(plugin, "chronicle_second_dashes");
+        var data = reader.getPersistentDataContainer();
+        data.set(key, PersistentDataType.INTEGER, 2);
+        assertTrue(run(reader, "cdash journal").stream().anyMatch(line -> line.contains("2/3")));
+        assertEquals(List.of("Completa tres saltos dobles para leer el epílogo."),
+                run(reader, "cdash journal epilogue"));
+        data.set(key, PersistentDataType.INTEGER, 3);
+        List<String> unlocked = run(reader, "cdash journal");
+        assertTrue(unlocked.contains("Epílogo · Completado antes de iniciar el diario"));
+        assertTrue(unlocked.contains("Primer amuleto fabricado · Pendiente"));
+        assertEquals(List.of("story", "epilogue"), complete(reader, "journal", ""));
+        assertEquals(0, countChronicles(reader));
+        PlayerMock visitor = player("JournalVisitor", false, false);
+        assertEquals(List.of(plain(plugin.getMessages().getNoChroniclePermissionMessage())),
+                run(visitor, "cdash journal story"));
     }
 
     @Test
@@ -109,7 +135,7 @@ class CelestialCommandHelpTest {
     void adminSeesEveryCommandAndAdminPermissionDoesNotGrantSelfChronicle() {
         PlayerMock admin = player("AdminReader", true, true);
         Set<String> expected = Set.of(
-                "/celestialdash help", "/celestialdash chronicle",
+                "/celestialdash help", "/celestialdash chronicle", "/celestialdash journal",
                 "/celestialdash give <player> <amount>", "/celestialdash chronicle give <player>",
                 "/celestialdash pack send <player>", "/celestialdash reload");
 
@@ -117,11 +143,12 @@ class CelestialCommandHelpTest {
         assertEquals(expected, usages(help));
         assertTrue(help.stream().map(String::trim).filter(line -> line.startsWith("/"))
                 .allMatch(line -> line.matches(".+ - .+")), "Each usage must explain what the command does");
-        assertEquals(Set.of("help", "chronicle", "give", "pack", "reload"),
+        assertEquals(Set.of("help", "chronicle", "journal", "give", "pack", "reload"),
                 Set.copyOf(complete(admin, "")));
 
         PlayerMock adminOnly = player("AdminOnly", true, false);
-        assertEquals(expected.stream().filter(line -> !line.equals("/celestialdash chronicle"))
+        assertEquals(expected.stream().filter(line -> !line.equals("/celestialdash chronicle")
+                        && !line.equals("/celestialdash journal"))
                 .collect(Collectors.toSet()), usages(run(adminOnly, "celestialdash help")));
         assertEquals(List.of("chronicle"), complete(adminOnly, "chr"));
         assertEquals(List.of("give"), complete(adminOnly, "chronicle", ""));
@@ -145,7 +172,7 @@ class CelestialCommandHelpTest {
         for (String alias : List.of("cdash", "celestial")) {
             List<String> help = run(admin, alias);
             assertEquals(help, run(admin, alias + " help"));
-            assertEquals(6, usages(help).size());
+            assertEquals(7, usages(help).size());
             assertTrue(usages(help).stream().allMatch(line -> line.startsWith("/" + alias + " ")));
             assertEquals(3, examples(help).size());
             assertTrue(examples(help).stream().allMatch(line -> line.startsWith(alias + " ")));
