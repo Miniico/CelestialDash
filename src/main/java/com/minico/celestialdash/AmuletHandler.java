@@ -10,18 +10,30 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.inventory.CraftItemEvent;
+import org.bukkit.event.inventory.InventoryAction;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.scheduler.BukkitTask;
 
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.function.Consumer;
 
 public class AmuletHandler implements Listener {
 
@@ -30,6 +42,7 @@ public class AmuletHandler implements Listener {
     private final CelestialDash plugin;
     private final Messages messages;
     private final Map<UUID, Long> lastUse = new HashMap<>();
+    private final Map<UUID, List<Consumer<ItemStack>>> pendingCrafts = new HashMap<>();
     private BukkitTask cleanupTask;
 
     public AmuletHandler(CelestialDash plugin, Messages messages) {
@@ -68,6 +81,106 @@ public class AmuletHandler implements Listener {
 
         // Give every crafting result its own persistent identity, so amulets do not stack.
         event.getInventory().setResult(CelestialAmulet.create());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @SuppressWarnings("unused")
+    public void onCraftAmulet(CraftItemEvent event) {
+        if (event.isCancelled() || !(event.getWhoClicked() instanceof Player player)
+                || PlayerJournal.date(player, PlayerJournal.Milestone.CRAFT) != null
+                || event.getRawSlot() != 0
+                || !(event.getRecipe() instanceof Keyed keyed)
+                || !CelestialAmulet.getRecipeKey().equals(keyed.getKey())
+                || !hasValidAmuletTearIngredients(event.getInventory().getMatrix())
+                || !CelestialAmulet.isCelestialAmulet(event.getCurrentItem())) {
+            return;
+        }
+        InventoryAction action = event.getAction();
+        boolean drop = action == InventoryAction.DROP_ALL_SLOT || action == InventoryAction.DROP_ONE_SLOT;
+        if (!drop && action != InventoryAction.PICKUP_ALL && action != InventoryAction.PICKUP_HALF
+                && action != InventoryAction.PICKUP_ONE && action != InventoryAction.PICKUP_SOME
+                && action != InventoryAction.MOVE_TO_OTHER_INVENTORY
+                && action != InventoryAction.HOTBAR_SWAP
+                && action != InventoryAction.HOTBAR_MOVE_AND_READD) {
+            return;
+        }
+
+        // CraftItemEvent fires before vanilla transfers the result. Verify the actual transfer
+        // next tick: shift-clicking with a full inventory and late cancellations craft nothing.
+        ItemStack result = event.getCurrentItem().clone();
+        CraftingInventory inventory = event.getInventory();
+        int tearsBefore = tearCount(inventory);
+        int resultsBefore = ownedResults(player, result);
+        LocalDate completedOn = LocalDate.now(ZoneOffset.UTC);
+        pendingCrafts.computeIfAbsent(player.getUniqueId(), ignored -> new ArrayList<>()).add(dropped -> {
+            if (event.isCancelled() || tearCount(inventory) >= tearsBefore) {
+                return;
+            }
+            int produced = ownedResults(player, result)
+                    + (dropped != null && result.isSimilar(dropped) ? dropped.getAmount() : 0);
+            if (produced > resultsBefore) {
+                PlayerJournal.record(player, PlayerJournal.Milestone.CRAFT, completedOn);
+            }
+        });
+        plugin.getServer().getScheduler().runTask(plugin, () -> finishPendingCrafts(player.getUniqueId()));
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    @SuppressWarnings("unused")
+    public void onNextCraftingClick(InventoryClickEvent event) {
+        // Check the previous transfer before a subsequent click can move/drop its result.
+        finishPendingCrafts(event.getWhoClicked().getUniqueId());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @SuppressWarnings("unused")
+    public void onDropCraftedResult(PlayerDropItemEvent event) {
+        finishPendingCrafts(event.getPlayer().getUniqueId(), event.getItemDrop().getItemStack());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    @SuppressWarnings("unused")
+    public void onCloseCrafting(InventoryCloseEvent event) {
+        finishPendingCrafts(event.getPlayer().getUniqueId());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    @SuppressWarnings("unused")
+    public void onQuitAfterCrafting(PlayerQuitEvent event) {
+        // The server saves player data after this event; persist completed crafts before that save.
+        finishPendingCrafts(event.getPlayer().getUniqueId());
+    }
+
+    private void finishPendingCrafts(UUID playerId) {
+        finishPendingCrafts(playerId, null);
+    }
+
+    private void finishPendingCrafts(UUID playerId, ItemStack dropped) {
+        List<Consumer<ItemStack>> checks = pendingCrafts.remove(playerId);
+        if (checks != null) {
+            checks.forEach(check -> check.accept(dropped));
+        }
+    }
+
+    private static int tearCount(CraftingInventory inventory) {
+        int count = 0;
+        for (ItemStack item : inventory.getMatrix()) {
+            if (TearUtils.isCelestialTear(item)) {
+                count += item.getAmount();
+            }
+        }
+        return count;
+    }
+
+    private static int ownedResults(Player player, ItemStack result) {
+        int count = 0;
+        for (ItemStack item : player.getInventory().getContents()) {
+            if (item != null && result.isSimilar(item)) {
+                count += item.getAmount();
+            }
+        }
+        ItemStack cursor = player.getItemOnCursor();
+        return count + (result.isSimilar(cursor) ? cursor.getAmount() : 0);
     }
 
     /**
@@ -144,6 +257,8 @@ public class AmuletHandler implements Listener {
             return;
         }
 
+        PlayerJournal.record(player, PlayerJournal.Milestone.PURIFY);
+
         // Only consume the Amulet and block the vanilla interaction after it purified something.
         event.setCancelled(true);
         int maxUses = CelestialAmulet.getMaxUses(item);
@@ -165,6 +280,10 @@ public class AmuletHandler implements Listener {
     }
 
     public void stop() {
+        // Reload/disable may cancel next-tick tasks before completed crafts are verified.
+        for (UUID playerId : new ArrayList<>(pendingCrafts.keySet())) {
+            finishPendingCrafts(playerId);
+        }
         if (cleanupTask != null) {
             cleanupTask.cancel();
             cleanupTask = null;

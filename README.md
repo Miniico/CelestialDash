@@ -3,15 +3,34 @@
 Storm-powered movement and progression for Minecraft servers. During thunderstorms, players can obtain Celestial Tears,
 use them to perform fast aerial dashes, and craft a Celestial Amulet for emergency purification.
 
-**Version:** 1.1.8
+**Stable release:** 1.4.0
 
 **License:** MIT
 
-**Requirements:** Java 17 and a Spigot, Paper, or Purpur server running Minecraft 1.20 or newer.
+**Requirements:** CelestialDash targets Java 17 and uses Bukkit APIs shared by Spigot, Paper and Purpur for Minecraft 1.20 and newer. Use the Java version required by your server build.
+
+[Upgrade to 1.4.0](releases/1.4.0.md) · [1.1.8 installation guide](docs/install-and-upgrade.md) · [1.1.8 installation test results](docs/install-validation-1.1.8.md)
+
+## Tested server compatibility
+
+The [server compatibility matrix](docs/server-compatibility-1.1.8.md) lists the Spigot, Paper and Purpur builds checked with the public 1.1.8 JAR. It records gameplay, PlaceholderAPI and resource-pack download results for each build.
+
+The two Paper configurations below also have protection-plugin tests on development builds and visual resource-pack checks on matching vanilla clients.
+
+| Minecraft Java client | Server | Server Java | Protection plugins tested together |
+| --- | --- | --- | --- |
+| 1.20 | Paper 1.20 build 17 | 17 | WorldGuard 7.0.9 and WorldEdit 7.2.15 |
+| 26.3 | Paper 26.3 build 194 | 25 | WorldGuard 7.0.21 and WorldEdit 7.4.6 |
+
+Both servers started with the plugins enabled. Players used both dash impulses, crafted amulets with normal and Shift-clicks, and spent charges on one amulet while a second kept its charges. See the [startup results](docs/validation-1.1.8.md), [dash tests](docs/mechanics-validation-2026-11-25.md), [crafting tests](docs/crafting-validation-2026-11-24.md) and [WorldGuard tests](docs/protection-validation-2026-11-24.md).
+
+With the public release, a new player received one Chronicle and kept exactly one after reconnecting. On both servers, PlaceholderAPI reported eight, seven and six Tears before and after the two dashes. The second-dash flag switched on after the first impulse and off after the second, and the cooldown returned to zero. Each vanilla client downloaded the official 1.1.8 ZIP into an empty cache and displayed both custom item models. See the inventory screenshots for [Minecraft 1.20](docs/evidence/1.1.8-inventory-1.20.png) and [Minecraft 26.3](docs/evidence/1.1.8-inventory-26.3.png).
+
+The 1.2.1 language update also passed configuration migration and localized item/book checks on isolated Paper 1.20 and 26.3 servers; see the [language verification](docs/languages.md#verification-on-2026-11-28).
 
 ## Roadmap
 
-See [the development roadmap](ROADMAP.md) for planned releases and [the 1.1.8 release notes](releases/1.1.8.md) for the changes in this build.
+See [the development roadmap](ROADMAP.md) for upcoming features and [the 1.4.0 release notes](releases/1.4.0.md) for the current stable release.
 
 The [1.1.8 validation report](docs/validation-1.1.8.md) records the real-server crafting, WorldGuard and mechanics checks on Paper 1.20 and 26.3.
 
@@ -27,7 +46,7 @@ The [1.1.8 validation report](docs/validation-1.1.8.md) records the real-server 
 - Configurable regeneration, sounds, impact particles, and particle trails.
 - Craftable Celestial Amulet that removes configurable harmful effects and extinguishes fire.
 - Per-feature permissions for dashing, receiving Tears, and using the Amulet.
-- Fully configurable player-facing messages, including command feedback.
+- Editable server language files for commands, dash feedback, item names and lore, and the Chronicle. English and Spanish are complete; the original Chronicle stories also ship in Portuguese, Italian, French and Russian.
 - Optional PlaceholderAPI integration with a short-lived, bounded Tear-count cache for scoreboards and tab lists.
 - Defensive configuration validation to keep invalid values within safe limits.
 
@@ -71,7 +90,7 @@ Sky*. It tells a short science-fiction story about the Celestial Tears and quiet
 Netherite form the Amulet and why it can purify harmful effects and fire. Its text is conservatively wrapped across as
 many pages as each translation needs, so no language is cut off in Minecraft's book interface. The book follows the
 player's game language when it is English, Spanish, Portuguese, Italian, French, or Russian; all other client languages
-receive English. This delivery is tracked in that player's persistent data, so it also reaches existing players once
+receive English. Set `chronicle.language: server` to use the configured server language for new books and their delivery notices instead. This delivery is tracked in that player's persistent data, so it also reaches existing players once
 after the update and is never repeated on later joins. If their inventory is full, the book is safely dropped at their
 location.
 
@@ -97,6 +116,22 @@ On Minecraft 1.20.5 and newer, the book uses the native enchantment glint overri
 carrying any actual enchantment. Earlier 1.20 servers receive the same non-editable book without a fake enchantment or
 visual glint.
 
+#### Chronicle epilogue
+
+Complete three double dashes to unlock the ending of *The Falling Sky*. Each successful second impulse counts once.
+Three successful combos cost six Tears. Check your personal progress with `/cdash` or `/cdash help`. It survives
+disconnects and server restarts. An expired combo or a blocked click leaves your progress where it was.
+
+After the third combo, use `/cdash chronicle` to get a copy with the epilogue in the book's usual language.
+Books you already own keep their original pages. A newly issued copy reflects the recipient's progress.
+Administrators can edit the ending under `chronicle.epilogue-pages` in the language files.
+
+#### Personal journal (1.4.0)
+
+Open `/cdash journal` to see your double-dash progress and the date you first crafted an amulet or successfully purified yourself. The journal records dates in UTC. Players who already reached 3/3 in 1.3.0 see their epilogue listed as completed before the journal began. The journal starts tracking crafts and purifications when you install this update.
+
+Select **Read the Chronicle** to open the story. Completing the third double dash also gives you a **Read the epilogue** chat button. You can reopen either unlocked chapter from the journal at any time, including with a full inventory. On Paper servers with the native dialog API the chapter opens in a scrollable window. On older servers and Spigot it opens as a virtual book. Both readers use the configured Chronicle language.
+
 ### Celestial Amulet
 
 Craft the amulet with four Celestial Tears and one Netherite Ingot:
@@ -119,7 +154,7 @@ Other amulets keep their own charges.
 
 ## Configuration
 
-All settings are in `plugins/CelestialDash/config.yml`. After editing the file, run `/celestialdash reload`.
+Gameplay settings live in `plugins/CelestialDash/config.yml`. Set `language: es` for Spanish or `language: en` for English. Edit the corresponding file under `plugins/CelestialDash/lang/` and run `/cdash reload`. The [language guide](docs/languages.md) covers adding a translation, choosing the book language and keeping custom text when upgrading from 1.1.8.
 
 Important settings include:
 
@@ -146,12 +181,10 @@ dash-action-bar:
   enabled: true
   only-while-holding-tear: true
   update-interval-ticks: 5
-  ready: "&bCelestial Dash &7» &aReady"
-  cooldown: "&bCelestial Dash &7» &e%seconds%s"
-  second-dash: "&bSecond dash &7» &f%seconds%s"
 
 # Automatic first-join Chronicle
 chronicle:
+  language: client
   enabled: true
   notification-enabled: true
   delivery-sound-enabled: true
@@ -177,7 +210,7 @@ the remaining cooldown in whole seconds. Both countdowns round up. Dash and amul
 
 Set `dash-action-bar.only-while-holding-tear` to `false` to show the bar while a tear is anywhere in your inventory.
 Set `dash-action-bar.enabled` to `false` to turn the status bar off. The refresh interval accepts 1–20 ticks.
-Each message accepts `&` color codes and an empty string hides that state. Older configs use the defaults above.
+Edit `dash-action-bar.ready`, `cooldown` and `second-dash` in the language file. Each accepts `&` color codes and an empty string hides that state.
 
 By default, the action bar handles dash feedback and successful dashes stay out of chat.
 Set `dash-success-chat-enabled: true` to also announce both impulses in chat. Turning the action bar off
@@ -204,22 +237,24 @@ unchanged. Dash and trail particle types must not require additional particle da
 or `BLOCK_CRACK` log a warning and safely fall back to `CLOUD`. Invalid amulet effect names are ignored with a warning;
 an empty `purifiable-effects` list disables potion-effect removal but still lets the amulet extinguish fire.
 
-The `messages` section supports Minecraft `&` color codes and can be used to customize gameplay and command messages.
+The `messages` section of the language file supports Minecraft `&` color codes for gameplay and command messages.
 Existing configurations are never auto-overwritten: on startup and reload, the plugin warns if the v1.1.6 resource-pack
 or CustomModelData keys are missing.
 
 ## Building a release
 
-Set the project version in `pom.xml`, build the ZIP from its source with `python3 scripts/package_resource_pack.py target/pack.zip`, and copy the printed SHA-1 to `src/main/resources/config.yml` when the pack changes. Add the player-facing release notes in `releases/<version>.md`. Adding that new file to `main` requests publication for the matching project version. Alternatively, push a `v<version>` tag for the release commit. Use the manual **Release / dry run** action to test the selected ref and download its artifacts before publication.
+Set the project version in `pom.xml` and run `sh mvnw clean verify` with Java 17 and Python 3.9 or newer. On Windows, run `.\mvnw.cmd clean verify`. Maven uses `python3` by default. If your interpreter is called `python`, add `"-Dpack.python=python"` to the command. Maven builds the versioned pack ZIP in `target/`, calculates its SHA-1 and embeds it in the default `config.yml` inside the JAR.
+
+Add the player-facing release notes in `releases/<version>.md`. Adding that new file to `main` requests publication for the matching project version. Alternatively, push a `v<version>` tag for the release commit. Use the manual **Release / dry run** action to test the selected ref and download its artifacts before publication.
 
 GitHub Actions runs the Maven tests, checks the version embedded in the JAR and the pack URL and checksum, stages both files in a draft, and verifies the uploaded files before publishing.
 
 ## Optional Resource Pack
 
-The editable pack source is in [`resource-pack/CelestialDash-Resource-Pack`](resource-pack/CelestialDash-Resource-Pack).
+The official editable pack source is [`resource-pack/CelestialDash-Resource-Pack`](resource-pack/CelestialDash-Resource-Pack). The separate [CelestialDashPack repository](https://github.com/Miniico/CelestialDashPack/releases/tag/v1.0.0) hosts the historical v1.0.0 distribution.
 Download the ZIP attached to your [plugin release](https://github.com/Miniico/CelestialDash/releases). It gives the Celestial Tear and Celestial Amulet their own 32×32 textures and preserves the vanilla Ghast Tear and Nautilus Shell.
 
-The pack declares resource formats 15 through 97.1, with legacy models and an overlay for modern clients. See the [pack notes](resource-pack/CelestialDash-Resource-Pack/README.md) for the client checks and their scope.
+The pack declares resource formats 15 through 97.1, with legacy models and an overlay for modern clients. See the [pack notes](resource-pack/CelestialDash-Resource-Pack/README.md) for the archive layout and [tested server compatibility](#tested-server-compatibility) for the client results with the published ZIP.
 
 ### Enable the release pack
 
@@ -239,21 +274,22 @@ Amulets use the configured appearance. Existing Tears remain valid when `tear-cu
 appearance is not changed retroactively. In particular, setting `tear-custom-model-data: 0` prevents the custom model
 from being added to new Tears; it does not remove the model stored on existing Tears.
 
-If you are upgrading from an older `config.yml`, add or update these bundled-pack values before enabling it:
+When upgrading an existing server to the official pack, copy `resource-pack.url` and `resource-pack.sha1` together from the `config.yml` inside the new JAR. For example, these are the values for **1.4.0**:
 
 ```yml
 tear-custom-model-data: 22001
 
 resource-pack:
   enabled: true
-  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.1.8/CelestialDash-Resource-Pack-1.1.8.zip"
+  url: "https://github.com/Miniico/CelestialDash/releases/download/v1.4.0/CelestialDash-Resource-Pack-1.4.0.zip"
   sha1: "71614664213a919ec735258bea6c9940f5ffe245"
   required: false
-  prompt: "&bThis server uses the CelestialDash resource pack."
 
 celestial-amulet:
   custom-model-data: 22002
 ```
+
+The pack content and SHA-1 are unchanged from 1.1.8. Customize the translated prompt under `resource-pack.prompt` in the language file.
 
 `required: false` lets players decline the pack. After confirming that the direct URL works for your players, set it to
 `true` to disconnect players who decline it. The server console logs a warning when a player declines the CelestialDash
@@ -282,6 +318,7 @@ console, use an online player's name for `give`, `chronicle give` and `pack send
 
 | Command                                  | Permission                | Description                                                                                                                                                            |
 |------------------------------------------|---------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/celestialdash journal [story\|epilogue]` | `celestialdash.chronicle` | Shows your milestones or opens a chapter for reading (1.4.0). |
 | `/celestialdash chronicle`               | `celestialdash.chronicle` | Recovers a localized copy of *The Falling Sky* for yourself without resetting its one-time delivery marker. Subject to the configured recovery cooldown.               |
 | `/celestialdash give <player> <amount>`  | `celestialdash.admin`     | Gives valid Celestial Tears to an online player. Any overflow is dropped at the player's location.                                                                     |
 | `/celestialdash chronicle give <player>` | `celestialdash.admin`     | Gives an online player a localized replacement copy of *The Falling Sky*. It does not reset their one-time delivery marker; any overflow is dropped at their location. |

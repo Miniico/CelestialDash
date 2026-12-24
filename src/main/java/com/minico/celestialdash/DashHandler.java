@@ -157,6 +157,7 @@ public class DashHandler implements Listener {
             performDash(player, true);
             applyFallImmunity(uuid);
             comboWindowEnd.remove(uuid);
+            ChronicleChallenge.recordSuccessfulSecondDash(plugin, player);
         } else {
             // First dash: normal dash + open combo window
             performDash(player, false);

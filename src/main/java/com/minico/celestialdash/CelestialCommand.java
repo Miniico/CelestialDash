@@ -44,6 +44,17 @@ public class CelestialCommand implements CommandExecutor {
             return true;
         }
 
+        if (args[0].equalsIgnoreCase("journal")) {
+            if (!(sender instanceof Player player)) {
+                sender.sendMessage(messages.getChroniclePlayerOnlyMessage());
+            } else if (!player.hasPermission("celestialdash.chronicle")) {
+                player.sendMessage(messages.getNoChroniclePermissionMessage());
+            } else {
+                JournalCommand.show(player, chronicleHandler.languagesFor(player), args, label);
+            }
+            return true;
+        }
+
         // /celestialdash chronicle
         if (args.length == 1 && args[0].equalsIgnoreCase("chronicle")) {
             if (!(sender instanceof Player player)) {
@@ -73,7 +84,7 @@ public class CelestialCommand implements CommandExecutor {
             plugin.loadSettings();
             TearUtils.initialize(plugin, plugin.getSettings().tearCustomModelData());
             plugin.refreshAmuletRecipe();
-            messages.reload();
+            messages.reloadFromLanguages();
             sender.sendMessage(messages.getConfigReloadedMessage());
             return true;
         }
@@ -150,8 +161,14 @@ public class CelestialCommand implements CommandExecutor {
     private void sendHelp(CommandSender sender, String label) {
         sender.sendMessage(messages.getUsageHeaderMessage());
         sender.sendMessage(messages.formatUsageHelp(label));
-        if (sender instanceof Player && sender.hasPermission("celestialdash.chronicle")) {
+        if (sender instanceof Player player && player.hasPermission("celestialdash.chronicle")) {
             sender.sendMessage(messages.describeUsage("chronicle", messages.formatUsageChronicle(label)));
+            sender.sendMessage("/" + label + " journal - " + plugin.getLanguages().text("journal.help"));
+            int progress = ChronicleChallenge.progress(player);
+            if (progress == ChronicleChallenge.REQUIRED_SECOND_DASHES
+                    || (plugin.isDoubleDashEnabled() && player.hasPermission("celestialdash.use"))) {
+                sender.sendMessage(messages.formatChronicleProgress(label, progress));
+            }
         }
         if (!sender.hasPermission("celestialdash.admin")) {
             return;
@@ -161,7 +178,7 @@ public class CelestialCommand implements CommandExecutor {
         String target = sender instanceof Player player ? player.getName()
                 : Bukkit.getOnlinePlayers().stream().map(Player::getName)
                 .min(String.CASE_INSENSITIVE_ORDER.thenComparing(Comparator.naturalOrder()))
-                .orElse("<player>");
+                .orElse(messages.getUsageTargetPlaceholder());
         sender.sendMessage(messages.describeUsage("give", messages.formatUsageGive(label)));
         sender.sendMessage(messages.formatUsageExample(label, "give " + target + " 1"));
         sender.sendMessage(messages.describeUsage("chronicle-give", messages.formatUsageChronicleGive(label)));

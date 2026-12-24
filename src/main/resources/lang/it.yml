@@ -1,0 +1,50 @@
+journal:
+  title: "Diario personale"
+  help: "Apri il diario e leggi i capitoli sbloccati"
+  progress: "Salti doppi: %progress%/%goal%"
+  epilogue-title: "Epilogo"
+  craft: "Primo amuleto creato"
+  purify: "Prima purificazione"
+  pending: "In attesa"
+  legacy: "Completato prima della creazione del diario"
+  read-story: "Leggi la Cronaca"
+  read-epilogue: "Leggi l’epilogo"
+  locked: "Completa tre salti doppi per leggere l’epilogo."
+
+chronicle:
+  title: "Il cielo che cade"
+  author: "Dr. Elian Voss"
+  delivery-message: "Hai ricevuto Il cielo che cade."
+  pages:
+    - |
+      Quando il vecchio osservatorio udì il cielo spezzarsi,
+      pensammo che le stelle stessero morendo.
+
+      Invece, frammenti attraversarono il vuoto e caddero oltre
+      le nostre mura: freddi, luminosi, stillando luce argentea.
+      I minatori li chiamarono Lacrime Celesti.
+
+      Non erano pietra. Ricordavano il calore, la paura
+      e l'ultimo respiro di soli lontani.
+    - |
+      Disposi quattro Lacrime attorno a un nucleo di Netherite,
+      l'unico metallo abbastanza ostinato da custodire il loro canto.
+
+      Al mattino, un Amuleto riposava sul banco.
+
+      Portato vicino al cuore, attira veleno, debolezza
+      e afflizioni più strane nella sua luce che svanisce.
+      Persino le fiamme dimenticano come bruciare davanti a lui.
+
+      Se cadranno altre stelle, tienine una vicino.
+  epilogue-pages:
+    - |
+      Epilogo
+
+      Stanotte l'osservatorio tace. Eppure, dopo ogni
+      salto, sento le Lacrime rispondere sotto il cappotto.
+
+      Forse le stelle non ci hanno lasciato l'ultimo respiro,
+      ma una strada. Ho chiuso gli strumenti e aperto
+      la porta. A chi porterà questo libro: che il prossimo
+      passo scriva ciò che le mie mappe non hanno mai custodito.

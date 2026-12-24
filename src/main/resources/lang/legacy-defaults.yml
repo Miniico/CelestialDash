@@ -1,0 +1,61 @@
+# Frozen text defaults used to recognize customized pre-language configurations.
+dash-action-bar:
+  ready: "&bCelestial Dash &7» &aReady"
+  cooldown: "&bCelestial Dash &7» &e%seconds%s"
+  second-dash: "&bSecond dash &7» &f%seconds%s"
+
+resource-pack:
+  prompt: "&bThis server uses the CelestialDash resource pack."
+
+# Messages (supports & color codes)
+messages:
+  cooldown: "&7Celestial Dash ready in &b%seconds%s&7."
+  no-admin-permission: "&cYou don't have permission to use this command."
+  no-use-permission: "&cYou don't have permission to use Celestial Dash."
+  dash-world-disabled: "&cCelestial Dash is disabled in this world."
+  no-amulet-permission: "&cYou don't have permission to use the Celestial Amulet."
+  no-tears: "&cYou need at least one &bCelestial Tear &cto use Celestial Dash."
+  dash-used: "&bThe celestial wind pushes you forward!"
+  second-dash: "&bYou unleash a second celestial dash!"
+  tear-drop: "&bA celestial tear materializes from the storm..."
+  config-reloaded: "&aCelestialDash configuration reloaded."
+  player-not-found: "&cPlayer not found: %player%"
+  invalid-amount: "&cInvalid amount. Must be a number between 1 and %max%."
+  give-success: "&bGave %amount% Celestial Tears to %player%"
+  give-overflow: "&eThe inventory was full; the remaining Tears were dropped at %player%'s location."
+  chronicle-given: "&bGave The Falling Sky to %player%."
+  chronicle-overflow: "&eThe inventory was full; the Chronicle was dropped at %player%'s location."
+  no-chronicle-permission: "&cYou don't have permission to recover The Falling Sky."
+  chronicle-player-only: "&cOnly players can recover The Falling Sky."
+  chronicle-reissue-cooldown: "&7You can recover another Chronicle in &b%seconds%s&7."
+  resource-pack-sent: "&aThe resource-pack request was sent to %player%."
+  resource-pack-disabled: "&cResource-pack delivery is disabled in the configuration."
+  resource-pack-invalid-configuration: "&cThe resource-pack configuration is invalid. Check the server log."
+  resource-pack-send-failed: "&cThe resource-pack request could not be sent. Check the server log."
+  usage-header: "&eUsage:"
+  usage-help: "&7 /%label% help &8- &fShow commands you can use"
+  # Examples use the invoking player's name, or an online player for console.
+  # %command% includes arguments; examples always use one Tear (valid for every give-max-amount).
+  usage-example: "&8   Example: &f/%label% %command%"
+  usage-chronicle: "&7 /%label% chronicle"
+  usage-reload: "&7 /%label% reload"
+  usage-give: "&7 /%label% give <player> <amount>"
+  usage-chronicle-give: "&7 /%label% chronicle give <player>"
+  usage-pack-send: "&7 /%label% pack send <player>"
+  # Appended to the corresponding usage line, including customized older templates.
+  # Set a description to "" if that usage line already explains the command.
+  usage-chronicle-description: " &8- &fRecover your Chronicle"
+  usage-reload-description: " &8- &fReload the plugin configuration"
+  usage-give-description: " &8- &fGive Celestial Tears to a player"
+  usage-chronicle-give-description: " &8- &fGive a Chronicle copy to a player"
+  usage-pack-send-description: " &8- &fSend the configured resource pack to a player"
+  amulet-disabled: "&cThe Celestial Amulet is disabled."
+  amulet-no-effects: "&7The amulet finds nothing to purify."
+  amulet-cooldown: "&7Celestial Amulet ready in &b%seconds%s&7."
+  # Chat messages remain independent of the HUD; %uses% is still supported in amulet-used.
+  amulet-used: "&bCelestial energy purifies you."
+  amulet-depleted: "&7The Celestial Amulet has lost its light."
+  # Amulet HUD feedback after purification; counts belong to the individual amulet.
+  # Both templates support %uses% and %max-uses%, including 0/Y on the last charge.
+  amulet-used-action-bar: "&bPurified! &7Celestial Amulet: &f%uses%/%max-uses% &7charges"
+  amulet-depleted-action-bar: "&cCelestial Amulet depleted! &f%uses%/%max-uses% &7charges"
